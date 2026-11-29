@@ -7,4 +7,17 @@ import 'app_localizations.dart';
 /// The translations for English (`en`).
 class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get authTitle => 'Take Control of Your Money Today';
+
+  @override
+  String get authSubtile =>
+      'Explore all your finances in one place and take control of your spending';
+
+  @override
+  String get authRegisterPageSubmit => 'Register';
+
+  @override
+  String get authLoginPageSubmit => 'Login';
 }

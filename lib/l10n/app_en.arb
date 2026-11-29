@@ -1,3 +1,7 @@
 {
-    "@@locale": "en"
+    "@@locale": "en",
+    "authTitle": "Take Control of Your Money Today",
+    "authSubtile": "Explore all your finances in one place and take control of your spending",
+    "authRegisterPageSubmit": "Register",
+    "authLoginPageSubmit": "Login"
 }

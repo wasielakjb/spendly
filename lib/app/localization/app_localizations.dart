@@ -97,6 +97,30 @@ abstract class AppLocalizations {
     Locale('en'),
     Locale('pl'),
   ];
+
+  /// No description provided for @authTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Control of Your Money Today'**
+  String get authTitle;
+
+  /// No description provided for @authSubtile.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore all your finances in one place and take control of your spending'**
+  String get authSubtile;
+
+  /// No description provided for @authRegisterPageSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get authRegisterPageSubmit;
+
+  /// No description provided for @authLoginPageSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get authLoginPageSubmit;
 }
 
 class _AppLocalizationsDelegate

@@ -14,6 +14,7 @@ dependencies:
   flutter_bloc: ^9.1.2
   flutter_localizations:
     sdk: flutter
+  flutter_svg: ^2.5.1
   freezed_annotation: ^3.1.0
   get_it: ^9.3.0
   google_fonts: ^8.2.1
@@ -36,3 +37,5 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: true
+  assets:
+    - assets/
