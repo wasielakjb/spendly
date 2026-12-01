@@ -121,6 +121,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Login'**
   String get authLoginPageSubmit;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back! Glad to see you, Again!'**
+  String get loginTitle;
+
+  /// No description provided for @loginEmailPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get loginEmailPlaceholder;
+
+  /// No description provided for @loginPasswordPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get loginPasswordPlaceholder;
+
+  /// No description provided for @loginForgotPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get loginForgotPasswordLabel;
+
+  /// No description provided for @loginSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get loginSubmit;
+
+  /// No description provided for @loginContinueWithLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Or continue with'**
+  String get loginContinueWithLabel;
+
+  /// No description provided for @loginNoAccountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Don’t have an account?'**
+  String get loginNoAccountLabel;
+
+  /// No description provided for @loginRegisterNowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Register Now'**
+  String get loginRegisterNowLabel;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello! Register to get started'**
+  String get registerTitle;
+
+  /// No description provided for @registerUsernamePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get registerUsernamePlaceholder;
+
+  /// No description provided for @registerEmailPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get registerEmailPlaceholder;
+
+  /// No description provided for @registerPasswordPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get registerPasswordPlaceholder;
+
+  /// No description provided for @registerConfirmPasswordPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get registerConfirmPasswordPlaceholder;
+
+  /// No description provided for @registerSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get registerSubmit;
+
+  /// No description provided for @registerContinueWithLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Or continue with'**
+  String get registerContinueWithLabel;
+
+  /// No description provided for @registerHaveAccountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get registerHaveAccountLabel;
+
+  /// No description provided for @registerLoginNowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Login Now'**
+  String get registerLoginNowLabel;
 }
 
 class _AppLocalizationsDelegate

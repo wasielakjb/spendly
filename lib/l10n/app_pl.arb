@@ -3,5 +3,22 @@
     "authTitle": "Przejmij kontrolę nad swoimi pieniędzmi już dziś",
     "authSubtile": "Zarządzaj wszystkimi swoimi finansami w jednym miejscu i przejmij kontrolę nad swoimi wydatkami",
     "authRegisterPageSubmit": "Zarejestruj się",
-    "authLoginPageSubmit": "Zaloguj się"
+    "authLoginPageSubmit": "Zaloguj się",
+    "loginTitle": "Witaj ponownie! Miło znów Cię widzieć!",
+    "loginEmailPlaceholder": "Adres e-mail",
+    "loginPasswordPlaceholder": "Hasło",
+    "loginForgotPasswordLabel": "Nie pamiętasz hasła?",
+    "loginSubmit": "Zaloguj się",
+    "loginContinueWithLabel": "Lub kontynuuj przez",
+    "loginNoAccountLabel": "Nie masz jeszcze konta?",
+    "loginRegisterNowLabel": "Zarejestruj się",
+    "registerTitle": "Cześć! Zarejestruj się, aby rozpocząć",
+    "registerUsernamePlaceholder": "Nazwa użytkownika",
+    "registerEmailPlaceholder": "Adres e-mail",
+    "registerPasswordPlaceholder": "Hasło",
+    "registerConfirmPasswordPlaceholder": "Potwierdź hasło",
+    "registerSubmit": "Zarejestruj się",
+    "registerContinueWithLabel": "Lub kontynuuj przez",
+    "registerHaveAccountLabel": "Masz już konto?",
+    "registerLoginNowLabel": "Zaloguj się"
 }

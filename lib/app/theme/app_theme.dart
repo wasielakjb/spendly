@@ -10,21 +10,54 @@ abstract final class AppTheme {
     textTheme: lightTextTheme,
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(18),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(10),
         ),
-        textStyle: lightTextTheme.titleMedium,
+        textStyle: lightTextTheme.bodyLarge?.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        padding: const EdgeInsets.all(18),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadiusGeometry.circular(10),
+        ),
+        side: BorderSide(color: lightColorScheme.outlineVariant),
+        textStyle: lightTextTheme.bodyLarge?.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(18),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(10),
         ),
-        textStyle: lightTextTheme.titleMedium,
+        textStyle: lightTextTheme.bodyLarge?.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
       ),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: lightColorScheme.outlineVariant)
+      ),
+      filled: true,
+      fillColor: lightColorScheme.surfaceContainer,
+      hintStyle: lightTextTheme.bodyLarge?.copyWith(
+        color: lightColorScheme.outline,
+        overflow: TextOverflow.ellipsis,
+      ),
+      prefixIconColor: lightColorScheme.outlineVariant,
+      suffixIconColor: lightColorScheme.outlineVariant,
     ),
   );
 
@@ -35,7 +68,7 @@ abstract final class AppTheme {
     textTheme: darkTextTheme,
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(18),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(10),
         ),
@@ -44,7 +77,7 @@ abstract final class AppTheme {
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(18),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(10),
         ),

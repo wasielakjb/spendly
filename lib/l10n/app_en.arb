@@ -3,5 +3,22 @@
     "authTitle": "Take Control of Your Money Today",
     "authSubtile": "Explore all your finances in one place and take control of your spending",
     "authRegisterPageSubmit": "Register",
-    "authLoginPageSubmit": "Login"
+    "authLoginPageSubmit": "Login",
+    "loginTitle": "Welcome back! Glad to see you, Again!",
+    "loginEmailPlaceholder": "Email",
+    "loginPasswordPlaceholder": "Password",
+    "loginForgotPasswordLabel": "Forgot password?",
+    "loginSubmit": "Login",
+    "loginContinueWithLabel": "Or continue with",
+    "loginNoAccountLabel": "Don’t have an account?",
+    "loginRegisterNowLabel": "Register Now",
+    "registerTitle": "Hello! Register to get started",
+    "registerUsernamePlaceholder": "Username",
+    "registerEmailPlaceholder": "Email",
+    "registerPasswordPlaceholder": "Password",
+    "registerConfirmPasswordPlaceholder": "Confirm password",
+    "registerSubmit": "Register",
+    "registerContinueWithLabel": "Or continue with",
+    "registerHaveAccountLabel": "Already have an account?",
+    "registerLoginNowLabel": "Login Now"
 }
