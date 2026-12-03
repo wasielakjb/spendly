@@ -11,7 +11,7 @@ import 'package:spendly/extensions/l10n_extension.dart';
 import 'package:spendly/extensions/text_style_getters_extension.dart';
 import 'package:spendly/screens/auth/screens/register/cubit/register_form_cubit.dart';
 import 'package:spendly/screens/auth/screens/register/form_builders/register_form_keys.dart';
-import 'package:spendly/templates/form/form_text_field.dart';
+import 'package:spendly/templates/form/widgets/form_text_field.dart';
 
 typedef _K = RegisterFormKeys;
 

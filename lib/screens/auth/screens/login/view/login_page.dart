@@ -11,7 +11,9 @@ import 'package:spendly/extensions/l10n_extension.dart';
 import 'package:spendly/extensions/text_style_getters_extension.dart';
 import 'package:spendly/screens/auth/screens/login/cubit/login_form_cubit.dart';
 import 'package:spendly/screens/auth/screens/login/form_builders/login_form_keys.dart';
-import 'package:spendly/templates/form/form_text_field.dart';
+import 'package:spendly/templates/form/layout/form_sliver_gap.dart';
+import 'package:spendly/templates/form/widgets/form_text_field.dart';
+import 'package:spendly/templates/labeled_divider.dart';
 
 typedef _K = LoginKeys;
 
@@ -27,141 +29,129 @@ class LoginPage extends StatelessWidget implements AutoRouteWrapper {
     );
   }
 
+  Future<void> _navigateToRegister(BuildContext context) async {
+    final hasRoute = context.router.stack.any(
+      (route) => route.name == RegisterRoute.name,
+    );
+
+    if (hasRoute) {
+      await context.maybePop();
+    } else {
+      await context.pushRoute(const RegisterRoute());
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final cubit = context.read<LoginFormCubit>();
-    return BlocBuilder<LoginFormCubit, LoginFormState>(
-      builder: (context, state) => Scaffold(
-        appBar: AppBar(
-          leading: BackButton(
-            onPressed: () =>
-                context.router.popUntilRouteWithName(AuthRoute.name),
-          ),
-        ),
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 28, 24, 0),
-            child: Skeletonizer(
-              enabled: !state.initialized,
-              child: ReactiveForm(
-                formGroup: cubit.formGroup,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      l10n.loginTitle,
-                      style: context.titleLarge.copyWith(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 30,
+    return Scaffold(
+      body: SafeArea(
+        child: BlocConsumer<LoginFormCubit, LoginFormState>(
+          listener: (context, state) {},
+          builder: (context, state) => Skeletonizer(
+            enabled: !state.initialized,
+            child: ReactiveForm(
+              formGroup: cubit.formGroup,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: CustomScrollView(
+                  physics: const NeverScrollableScrollPhysics(),
+                  slivers: [
+                    SliverAppBar(
+                      pinned: true,
+                      expandedHeight: kToolbarHeight + 96,
+                      collapsedHeight: kToolbarHeight + 96,
+                      backgroundColor: context.surface,
+                      surfaceTintColor: Colors.transparent,
+                      flexibleSpace: FlexibleSpaceBar(
+                        titlePadding: const EdgeInsets.all(20),
+                        title: Text(
+                          l10n.loginTitle,
+                          style: context.headlineMedium,
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 32),
+                    const FormSliverGap(32),
                     FormTextField<String>(
                       formControlName: _K.email,
                       placeholder: l10n.loginEmailPlaceholder,
                     ),
-                    const SizedBox(height: 12),
+                    const FormSliverGap(16),
                     FormTextField<String>(
                       formControlName: _K.password,
                       placeholder: l10n.loginPasswordPlaceholder,
                     ),
-                    const SizedBox(height: 12),
-                    GestureDetector(
-                      onTap: () {},
-                      child: Text(
-                        l10n.loginForgotPasswordLabel,
-                        style: context.bodyMediumBold.copyWith(
-                          color: context.primary,
+                    const FormSliverGap(16),
+                    SliverToBoxAdapter(
+                      child: GestureDetector(
+                        onTap: () {},
+                        child: Text(
+                          l10n.loginForgotPasswordLabel,
+                          textAlign: TextAlign.end,
+                          style: context.titleSmall.copyWith(
+                            color: context.primary,
+                          ),
                         ),
-                        textAlign: TextAlign.end,
                       ),
                     ),
-                    const SizedBox(height: 32),
-                    FilledButton(
-                      onPressed: cubit.submit,
-                      child: Text(l10n.loginSubmit),
+                    const FormSliverGap(32),
+                    SliverToBoxAdapter(
+                      child: FilledButton(
+                        onPressed: cubit.submit,
+                        child: Text(l10n.loginSubmit),
+                      ),
                     ),
-                    const SizedBox(height: 32),
-                    Row(
-                      spacing: 12,
-                      children: [
-                        const Expanded(child: Divider()),
-                        Text(
-                          l10n.loginContinueWithLabel,
-                          style: context.labelLarge.copyWith(
-                            color: context.onSurface.withValues(alpha: 0.7),
-                          ),
-                        ),
-                        const Expanded(child: Divider()),
-                      ],
+                    const FormSliverGap(48),
+                    SliverToBoxAdapter(
+                      child: LabeledDivider(l10n.loginContinueWithLabel),
                     ),
-                    const SizedBox(height: 24),
-                    Row(
-                      spacing: 8,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          child: OutlinedButton(
+                    const FormSliverGap(32),
+                    SliverToBoxAdapter(
+                      child: Row(
+                        spacing: 20,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          OutlinedButton(
                             onPressed: cubit.signInWithFacebook,
                             child: SvgPicture.asset(
-                              'assets/icons/facebook.svg',
-                              width: 24,
-                              height: 24,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          child: OutlinedButton(
-                            onPressed: cubit.signInWithGoogle,
-                            child: SvgPicture.asset(
                               'assets/icons/google.svg',
-                              width: 24,
                               height: 24,
                             ),
                           ),
-                        ),
-                        Expanded(
-                          child: OutlinedButton(
-                            onPressed: cubit.signInWithApple,
+                          OutlinedButton(
+                            onPressed: cubit.signInWithFacebook,
                             child: SvgPicture.asset(
                               'assets/icons/apple.svg',
-                              width: 24,
                               height: 24,
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const Spacer(),
-                    RichText(
-                      textAlign: TextAlign.center,
-                      text: TextSpan(
-                        style: context.bodyLarge,
-                        children: [
-                          TextSpan(text: l10n.loginNoAccountLabel),
-                          const TextSpan(text: ' '),
-                          TextSpan(
-                            text: l10n.loginRegisterNowLabel,
-                            style: context.bodyLargeBold.copyWith(
-                              color: context.primary,
-                            ),
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () async {
-                                final hasRoute = context.router.stack.any(
-                                  (route) => route.name == RegisterRoute.name,
-                                );
-
-                                if (hasRoute) {
-                                  await context.maybePop();
-                                } else {
-                                  await context.pushRoute(
-                                    const RegisterRoute(),
-                                  );
-                                }
-                              },
-                          ),
                         ],
+                      ),
+                    ),
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Align(
+                        alignment: Alignment.bottomCenter,
+                        child: RichText(
+                          textAlign: TextAlign.center,
+                          text: TextSpan(
+                            style: context.titleSmall,
+                            children: [
+                              TextSpan(
+                                text: l10n.loginNoAccountLabel,
+                                style: TextStyle(color: context.outline),
+                              ),
+                              const TextSpan(text: ' '),
+                              TextSpan(
+                                text: l10n.loginRegisterNowLabel,
+                                style: TextStyle(color: context.primary),
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () => _navigateToRegister(context),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ],
