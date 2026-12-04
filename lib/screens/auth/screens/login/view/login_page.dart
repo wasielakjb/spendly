@@ -68,7 +68,7 @@ class LoginPage extends StatelessWidget implements AutoRouteWrapper {
                         titlePadding: const EdgeInsets.all(20),
                         title: Text(
                           l10n.loginTitle,
-                          style: context.headlineMedium,
+                          style: context.headlineLarge,
                         ),
                       ),
                     ),

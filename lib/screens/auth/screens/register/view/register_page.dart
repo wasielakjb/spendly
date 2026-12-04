@@ -68,7 +68,7 @@ class RegisterPage extends StatelessWidget implements AutoRouteWrapper {
                         titlePadding: const EdgeInsets.all(20),
                         title: Text(
                           l10n.registerTitle,
-                          style: context.headlineMedium,
+                          style: context.headlineLarge,
                         ),
                       ),
                     ),
