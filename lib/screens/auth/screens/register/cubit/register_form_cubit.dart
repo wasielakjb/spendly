@@ -23,8 +23,6 @@ class RegisterFormCubit extends Cubit<RegisterFormState> {
 
   Future<void> registerWithApple() async {}
 
-  Future<void> registerWithFacebook() async {}
-
   Future<void> submit() async {
     formGroup.markAllAsTouched();
     if (formGroup.invalid) return;

@@ -76,21 +76,30 @@ class RegisterPage extends StatelessWidget implements AutoRouteWrapper {
                     FormTextField<String>(
                       formControlName: _K.username,
                       placeholder: l10n.registerUsernamePlaceholder,
+                      keyboardType: TextInputType.name,
+                      autofillHints: const [AutofillHints.givenName],
                     ),
                     const FormSliverGap(16),
                     FormTextField<String>(
                       formControlName: _K.email,
                       placeholder: l10n.registerEmailPlaceholder,
+                      keyboardType: TextInputType.emailAddress,
+                      autofillHints: const [AutofillHints.email],
                     ),
                     const FormSliverGap(16),
                     FormTextField<String>(
                       formControlName: _K.password,
                       placeholder: l10n.registerPasswordPlaceholder,
+                      keyboardType: TextInputType.visiblePassword,
+                      autofillHints: const [AutofillHints.password],
+                      obscureText: true,
                     ),
                     const FormSliverGap(16),
                     FormTextField<String>(
                       formControlName: _K.confirmPassword,
                       placeholder: l10n.registerConfirmPasswordPlaceholder,
+                      keyboardType: TextInputType.visiblePassword,
+                      obscureText: true,
                     ),
                     const FormSliverGap(32),
                     SliverToBoxAdapter(
