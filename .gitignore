@@ -43,3 +43,18 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firebase files
+/ios/Runner/GoogleService-Info.plist
+/android/app/google-services.json
+/lib/firebase_options.dart
+/firebase.json
+
+# Generated files
+/lib/app/router/app_router.gr.dart
+*.g.dart
+*.freezed.dart
+/lib/di.config.dart
+
+# Other
+untranslated.txt
