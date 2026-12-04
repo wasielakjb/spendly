@@ -67,6 +67,11 @@ class RegisterPage extends StatelessWidget implements AutoRouteWrapper {
                       collapsedHeight: kToolbarHeight + 96,
                       backgroundColor: context.surface,
                       surfaceTintColor: Colors.transparent,
+                      leading: BackButton(
+                        onPressed: () => context.router.popUntilRouteWithName(
+                          AuthRoute.name,
+                        ),
+                      ),
                       flexibleSpace: FlexibleSpaceBar(
                         titlePadding: const EdgeInsets.all(20),
                         title: Text(
