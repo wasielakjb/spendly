@@ -113,14 +113,14 @@ class LoginPage extends StatelessWidget implements AutoRouteWrapper {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           OutlinedButton(
-                            onPressed: cubit.signInWithFacebook,
+                            onPressed: cubit.signInWithGoogle,
                             child: SvgPicture.asset(
                               'assets/icons/google.svg',
                               height: 24,
                             ),
                           ),
                           OutlinedButton(
-                            onPressed: cubit.signInWithFacebook,
+                            onPressed: cubit.signInWithApple,
                             child: SvgPicture.asset(
                               'assets/icons/apple.svg',
                               height: 24,
