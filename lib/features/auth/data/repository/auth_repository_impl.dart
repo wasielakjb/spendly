@@ -24,7 +24,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<void> login(LoginCredentials request) {
-    throw UnimplementedError();
+    return authRemoteDS.login(request.email, request.password);
   }
 
   @override

@@ -1,7 +1,7 @@
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:spendly/screens/auth/screens/login/form_builders/login_form_keys.dart';
 
-typedef _K = LoginKeys;
+typedef _K = LoginFormKeys;
 
 abstract class LoginFormGroupFactory {
   static FormGroup create() => FormGroup({

@@ -14,12 +14,10 @@ class AuthGuard extends AutoRouteGuard {
     NavigationResolver resolver,
     StackRouter router,
   ) async {
-    if (repository.isAuthenticated) {
-      resolver.next();
+    if (!repository.isAuthenticated) {
+      resolver.redirectUntil(const AuthRoute(), replace: true);
       return;
     }
-
-    resolver.next(false);
-    await router.replaceAll([const AuthRoute()]);
+    resolver.next();
   }
 }

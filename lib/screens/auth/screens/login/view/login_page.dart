@@ -16,7 +16,7 @@ import 'package:spendly/templates/form/layout/form_sliver_gap.dart';
 import 'package:spendly/templates/form/widgets/form_text_field.dart';
 import 'package:spendly/templates/labeled_divider.dart';
 
-typedef _K = LoginKeys;
+typedef _K = LoginFormKeys;
 
 @RoutePage()
 class LoginPage extends StatelessWidget implements AutoRouteWrapper {

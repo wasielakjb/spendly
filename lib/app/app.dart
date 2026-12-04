@@ -18,8 +18,14 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => inject<ThemeCubit>()),
-        BlocProvider(create: (_) => inject<LocaleCubit>()),
+        BlocProvider(
+          create: (_) => inject<ThemeCubit>(),
+          lazy: false,
+        ),
+        BlocProvider(
+          create: (_) => inject<LocaleCubit>(),
+          lazy: false,
+        ),
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (context, themeMode) => BlocBuilder<LocaleCubit, Locale>(

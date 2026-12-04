@@ -16,19 +16,13 @@ class AuthRemoteDataSource {
 
   Future<User?> login(String email, String password) {
     return _firebaseAuth
-        .signInWithEmailAndPassword(
-          email: email,
-          password: password,
-        )
+        .signInWithEmailAndPassword(email: email, password: password)
         .then((res) => res.user);
   }
 
   Future<User?> register(String email, String password) {
     return _firebaseAuth
-        .createUserWithEmailAndPassword(
-          email: email,
-          password: password,
-        )
+        .createUserWithEmailAndPassword(email: email, password: password)
         .then((res) => res.user);
   }
 
@@ -37,9 +31,7 @@ class AuthRemoteDataSource {
   }
 
   Future<void> resetPassword(String email) async {
-    return _firebaseAuth.sendPasswordResetEmail(
-      email: email,
-    );
+    return _firebaseAuth.sendPasswordResetEmail(email: email);
   }
 
   Future<void> verifyEmail() async {

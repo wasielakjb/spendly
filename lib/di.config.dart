@@ -40,7 +40,6 @@ extension GetItInjectableX on _i174.GetIt {
     final appModule = _$AppModule();
     gh.singleton<_i896.LocaleCubit>(() => _i896.LocaleCubit());
     gh.singleton<_i515.ThemeCubit>(() => _i515.ThemeCubit());
-    gh.singleton<_i595.AppRouter>(() => _i595.AppRouter());
     await gh.singletonAsync<_i982.FirebaseApp>(
       () => appModule.getFirebase(),
       preResolve: true,
@@ -66,6 +65,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.singleton<_i1035.AuthGuard>(
       () => _i1035.AuthGuard(repository: gh<_i1048.AuthRepository>()),
+    );
+    gh.singleton<_i595.AppRouter>(
+      () => _i595.AppRouter(authGuard: gh<_i1035.AuthGuard>()),
     );
     return this;
   }

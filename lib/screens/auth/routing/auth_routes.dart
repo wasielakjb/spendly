@@ -6,7 +6,6 @@ abstract class AuthRoutes {
     AutoRoute(
       path: '/auth',
       page: AuthRoute.page,
-      initial: true,
     ),
     AutoRoute(
       path: '/login',
