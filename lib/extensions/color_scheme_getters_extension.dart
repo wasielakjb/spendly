@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 extension ColorSchemeGettersExtension on BuildContext {
   Color get primary => Theme.of(this).colorScheme.primary;

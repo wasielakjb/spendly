@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:spendly/extensions/color_scheme_getters_extension.dart';
 import 'package:spendly/extensions/text_style_getters_extension.dart';
 

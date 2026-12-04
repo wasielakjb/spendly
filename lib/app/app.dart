@@ -1,12 +1,13 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:spendly/app/cubits/locale_cubit.dart';
 import 'package:spendly/app/cubits/theme_cubit.dart';
 import 'package:spendly/app/localization/app_localizations.dart';
 import 'package:spendly/app/router/app_router.dart';
 import 'package:spendly/app/theme/app_theme.dart';
 import 'package:spendly/di.dart';
+import 'package:spendly/features/auth/domain/repository/auth_repository.dart';
 
 class App extends StatelessWidget {
   App({super.key});
@@ -32,6 +33,9 @@ class App extends StatelessWidget {
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             routerConfig: _router.config(
               navigatorObservers: () => [AutoRouteObserver()],
+              reevaluateListenable: ReevaluateListenable.stream(
+                inject<AuthRepository>().authStateChanges,
+              ),
             ),
           ),
         ),

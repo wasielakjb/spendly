@@ -1,0 +1,71 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:injectable/injectable.dart';
+import 'package:spendly/features/auth/data/data_source/auth_remote_ds.dart';
+import 'package:spendly/features/auth/data/data_source/user_remote_ds.dart';
+import 'package:spendly/features/auth/domain/model/login_credentials.dart';
+import 'package:spendly/features/auth/domain/repository/auth_repository.dart';
+import 'package:spendly/features/auth/domain/request/auth_user_request.dart';
+
+@Singleton(as: AuthRepository)
+class AuthRepositoryImpl implements AuthRepository {
+  AuthRepositoryImpl({
+    required this.authRemoteDS,
+    required this.userRemoteDS,
+  });
+
+  final AuthRemoteDataSource authRemoteDS;
+  final UserRemoteDataSource userRemoteDS;
+
+  @override
+  Stream<User?> get authStateChanges => authRemoteDS.authStateChanges;
+
+  @override
+  bool get isAuthenticated => authRemoteDS.currentUser != null;
+
+  @override
+  Future<void> login(LoginCredentials request) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<void> logout() {
+    return authRemoteDS.logout();
+  }
+
+  @override
+  Future<void> register(LoginCredentials request) {
+    return authRemoteDS
+        .register(request.email, request.password)
+        .then(
+          (res) => userRemoteDS.create(
+            res!.uid,
+            request.authUserRequest!.toJson(),
+          ),
+        );
+  }
+
+  @override
+  Future<void> resetPassword(String email) {
+    return authRemoteDS.resetPassword(email);
+  }
+
+  @override
+  Future<void> verifyEmail() {
+    return authRemoteDS.verifyEmail();
+  }
+
+  @override
+  Future<void> registerWithGoogle() async {
+    return authRemoteDS.signWithGoogle().then(
+      (res) => userRemoteDS.create(
+        res!.uid,
+        AuthUserRequest.fromFirebaseUser(res).toJson(),
+      ),
+    );
+  }
+
+  @override
+  Future<void> signWithGoogle() {
+    return authRemoteDS.signWithGoogle();
+  }
+}

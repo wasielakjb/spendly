@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-import 'package:spendly/extensions/reactive_form_extension.dart';
 import 'package:spendly/extensions/text_style_getters_extension.dart';
 import 'package:spendly/templates/form/model/validation_msg_map.dart';
 
@@ -36,7 +35,19 @@ class FormTextField<T extends Object> extends StatefulWidget {
 }
 
 class _FormTextFieldState<T extends Object> extends State<FormTextField<T>> {
-  bool _hidePassword = true;
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   Widget _sliverToBoxAdapterIfNeeded({required Widget child}) {
     if (!widget.wrapToSliver) return child;
@@ -49,46 +60,53 @@ class _FormTextFieldState<T extends Object> extends State<FormTextField<T>> {
   Widget build(BuildContext context) {
     return _sliverToBoxAdapterIfNeeded(
       child: Skeleton.unite(
-        child: ReactiveTextField<T>(
+        child: ReactiveFormField<T, String>(
           formControlName: widget.formControlName,
           validationMessages: widget.validationMessages,
-          inputFormatters: widget.inputFormatters,
-          autofillHints: widget.autofillHints,
-          decoration: InputDecoration(
-            hintText: widget.placeholder,
-            errorMaxLines: 2,
-            suffixIcon: ReactiveValueListenableBuilder<T>(
-              formControlName: widget.formControlName,
-              builder: (context, control, child) {
-                final hasValue = control.value is String
-                    ? (control.value! as String).isNotEmpty
-                    : control.value != null;
-                if (!hasValue) return const SizedBox();
-                return IconButton(
-                  onPressed: () {
-                    if (widget.obscureText) {
-                      setState(() => _hidePassword = !_hidePassword);
-                      return;
-                    }
-                    control.resetNoticeably();
+          valueAccessor: DefaultValueAccessor(),
+          builder: (field) {
+            final value = field.value ?? '';
+
+            if (_controller.text != value) {
+              _controller.value = TextEditingValue(
+                text: value,
+                selection: TextSelection.collapsed(
+                  offset: value.length,
+                ),
+              );
+            }
+            return TextField(
+              controller: _controller,
+              onChanged: field.didChange,
+              inputFormatters: widget.inputFormatters,
+              autofillHints: widget.autofillHints,
+              decoration: InputDecoration(
+                hintText: widget.placeholder,
+                errorMaxLines: 2,
+                errorText: field.errorText,
+                suffixIcon: ReactiveValueListenableBuilder<T>(
+                  formControlName: widget.formControlName,
+                  builder: (context, control, child) {
+                    final hasValue = control.value is String
+                        ? (control.value! as String).isNotEmpty
+                        : control.value != null;
+                    if (!hasValue) return child!;
+                    return IconButton(
+                      onPressed: () {},
+                      icon: const Icon(Icons.close_rounded),
+                    );
                   },
-                  icon: Icon(
-                    widget.obscureText
-                        ? _hidePassword
-                              ? Icons.visibility_outlined
-                              : Icons.visibility_off_outlined
-                        : Icons.close_rounded,
-                  ),
-                );
-              },
-            ),
-          ),
-          style: context.bodyLarge.copyWith(fontSize: 16),
-          obscureText: widget.obscureText && _hidePassword,
-          keyboardType: widget.keyboardType,
-          textCapitalization: widget.textCapitalization,
-          maxLines: widget.maxLines,
-          onTapOutside: (_) => FocusScope.of(context).unfocus(),
+                  child: const SizedBox(),
+                ),
+              ),
+              style: context.bodyLarge.copyWith(fontSize: 16),
+              keyboardType: widget.keyboardType,
+              textCapitalization: widget.textCapitalization,
+              maxLines: widget.maxLines,
+              obscureText: widget.obscureText,
+              onTapOutside: (_) => FocusScope.of(context).unfocus(),
+            );
+          },
         ),
       ),
     );

@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:spendly/app/router/app_router.gr.dart';
 import 'package:spendly/extensions/color_scheme_getters_extension.dart';
 import 'package:spendly/extensions/l10n_extension.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Light [ColorScheme] made with FlexColorScheme v9.0.0.
 /// Requires Flutter 3.47.0 or later.

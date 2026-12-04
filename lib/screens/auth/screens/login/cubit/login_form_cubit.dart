@@ -1,14 +1,18 @@
 import 'package:equatable/equatable.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:reactive_forms/reactive_forms.dart';
+import 'package:spendly/features/auth/domain/repository/auth_repository.dart';
 import 'package:spendly/screens/auth/screens/login/form_builders/login_fg_factory.dart';
 
 part 'login_form_state.dart';
 
 class LoginFormCubit extends Cubit<LoginFormState> {
-  LoginFormCubit() : super(LoginFormState.initial()) {
+  LoginFormCubit({required this.repository}) : super(LoginFormState.initial()) {
     init();
   }
+
+  final AuthRepository repository;
 
   FormGroup? _formGroup;
   FormGroup get formGroup => _formGroup ?? FormGroup({});
@@ -19,16 +23,22 @@ class LoginFormCubit extends Cubit<LoginFormState> {
     emit(state.copyWith(initialized: true));
   }
 
-  Future<void> signInWithGoogle() async {}
-
-  Future<void> signInWithApple() async {}
-
-  Future<void> signInWithFacebook() async {}
-
   Future<void> submit() async {
     formGroup.markAllAsTouched();
     if (formGroup.invalid) return;
 
     emit(state.copyWith(status: PendingLoginFormStatus()));
   }
+
+  Future<void> signInWithGoogle() async {
+    emit(state.copyWith(status: PendingLoginFormStatus()));
+    try {
+      await repository.signWithGoogle();
+      emit(state.copyWith(status: SuccessLoginFormStatus()));
+    } on FirebaseAuthException catch (e) {
+      emit(state.copyWith(status: ErrorLoginFormStatus(message: e.message)));
+    }
+  }
+
+  Future<void> signInWithApple() async {}
 }
