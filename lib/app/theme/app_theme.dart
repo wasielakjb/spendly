@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:spendly/app/theme/app_colors.dart';
 import 'package:spendly/app/theme/app_text_theme.dart';
+import 'package:spendly/app/theme/custom_colors.dart';
 
 abstract final class AppTheme {
   static final light = ThemeData(
@@ -28,6 +29,10 @@ abstract final class AppTheme {
         ),
       ),
     ),
+    bottomSheetTheme: BottomSheetThemeData(
+      showDragHandle: true,
+      dragHandleColor: lightColorScheme.outline,
+    ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         padding: const EdgeInsets.all(18),
@@ -45,7 +50,7 @@ abstract final class AppTheme {
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: lightColorScheme.outlineVariant)
+        borderSide: BorderSide(color: lightColorScheme.outlineVariant),
       ),
       filled: true,
       fillColor: lightColorScheme.surfaceContainer,
@@ -56,6 +61,7 @@ abstract final class AppTheme {
       prefixIconColor: lightColorScheme.outlineVariant,
       suffixIconColor: lightColorScheme.outlineVariant,
     ),
+    extensions: [CustomColors.light],
   );
 
   static final dark = ThemeData(
@@ -78,5 +84,6 @@ abstract final class AppTheme {
         textStyle: darkTextTheme.titleMedium,
       ),
     ),
+    extensions: [CustomColors.dark],
   );
 }

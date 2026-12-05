@@ -75,4 +75,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerLoginNowLabel => 'Sign in';
+
+  @override
+  String get responseDialogSuccessLabel => 'Success';
+
+  @override
+  String get responseDialogWarningLabel => 'Warning';
+
+  @override
+  String get responseDialogErrorLabel => 'Error';
+
+  @override
+  String get responseDialogInfoLabel => 'Info';
+
+  @override
+  String get responseDialogActionRedirectToAnotherScreen => 'Continue';
+
+  @override
+  String get responseDialogActionPopToPreviousScreen => 'Back';
+
+  @override
+  String get responseDialogActionBackToCurrentScreen => 'Cancel';
+
+  @override
+  String get responseDialogActionTryAgain => 'Try again';
 }

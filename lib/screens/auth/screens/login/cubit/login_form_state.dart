@@ -16,6 +16,10 @@ class LoginFormState extends Equatable {
   final bool initialized;
   final LoginFormStatus status;
 
+  bool get isPending => status is PendingLoginFormStatus;
+
+  bool get isError => status is ErrorLoginFormStatus;
+
   LoginFormState copyWith({
     bool? initialized,
     LoginFormStatus? status,

@@ -21,5 +21,13 @@
     "registerSubmit": "Sign up",
     "registerContinueWithLabel": "or continue with",
     "registerHaveAccountLabel": "Have An Account?",
-    "registerLoginNowLabel": "Sign in"
+    "registerLoginNowLabel": "Sign in",
+    "responseDialogSuccessLabel": "Success",
+    "responseDialogWarningLabel": "Warning",
+    "responseDialogErrorLabel": "Error",
+    "responseDialogInfoLabel": "Info",
+    "responseDialogActionRedirectToAnotherScreen": "Continue",
+    "responseDialogActionPopToPreviousScreen": "Back",
+    "responseDialogActionBackToCurrentScreen": "Cancel",
+    "responseDialogActionTryAgain": "Try again"
 }

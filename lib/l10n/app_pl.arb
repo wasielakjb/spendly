@@ -21,5 +21,13 @@
     "registerSubmit": "Zarejestruj się",
     "registerContinueWithLabel": "lub kontynuuj przez",
     "registerHaveAccountLabel": "Masz już konto?",
-    "registerLoginNowLabel": "Zaloguj się"
+    "registerLoginNowLabel": "Zaloguj się",
+    "responseDialogSuccessLabel": "Sukces",
+    "responseDialogWarningLabel": "Ostrzeżenie",
+    "responseDialogErrorLabel": "Błąd",
+    "responseDialogInfoLabel": "Informacja",
+    "responseDialogActionRedirectToAnotherScreen": "Kontynuuj",
+    "responseDialogActionPopToPreviousScreen": "Wróć",
+    "responseDialogActionBackToCurrentScreen": "Anuluj",
+    "responseDialogActionTryAgain": "Spróbuj ponownie"
 }

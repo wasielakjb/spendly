@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:spendly/app/theme/custom_colors.dart';
 
 extension ColorSchemeGettersExtension on BuildContext {
   Color get primary => Theme.of(this).colorScheme.primary;
@@ -47,4 +48,17 @@ extension ColorSchemeGettersExtension on BuildContext {
   Color get shadow => Theme.of(this).colorScheme.shadow;
   Color get scrim => Theme.of(this).colorScheme.scrim;
   Color get surfaceTint => Theme.of(this).colorScheme.surfaceTint;
+
+  Color get success => Theme.of(this).extension<CustomColors>()!.success!;
+  Color get onSuccess => Theme.of(this).extension<CustomColors>()!.onSuccess!;
+  Color get successContainer => Theme.of(this).extension<CustomColors>()!.successContainer!;
+  Color get onSuccessContainer => Theme.of(this).extension<CustomColors>()!.onSuccessContainer!;
+  Color get warning => Theme.of(this).extension<CustomColors>()!.warning!;
+  Color get onWarning => Theme.of(this).extension<CustomColors>()!.onWarning!;
+  Color get warningContainer => Theme.of(this).extension<CustomColors>()!.warningContainer!;
+  Color get onWarningContainer => Theme.of(this).extension<CustomColors>()!.onWarningContainer!;
+  Color get info => Theme.of(this).extension<CustomColors>()!.info!;
+  Color get onInfo => Theme.of(this).extension<CustomColors>()!.onInfo!;
+  Color get infoContainer => Theme.of(this).extension<CustomColors>()!.infoContainer!;
+  Color get onInfoContainer => Theme.of(this).extension<CustomColors>()!.onInfoContainer!;
 }

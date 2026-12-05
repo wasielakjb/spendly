@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+import 'package:spendly/extensions/reactive_form_extension.dart';
 import 'package:spendly/extensions/text_style_getters_extension.dart';
 import 'package:spendly/templates/form/model/validation_msg_map.dart';
 
@@ -36,6 +37,11 @@ class FormTextField<T extends Object> extends StatefulWidget {
 
 class _FormTextFieldState<T extends Object> extends State<FormTextField<T>> {
   late final TextEditingController _controller;
+
+  bool hideValue = true;
+  bool get isObscureTextField =>
+      widget.keyboardType == TextInputType.visiblePassword ||
+      widget.obscureText;
 
   @override
   void initState() {
@@ -90,10 +96,23 @@ class _FormTextFieldState<T extends Object> extends State<FormTextField<T>> {
                     final hasValue = control.value is String
                         ? (control.value! as String).isNotEmpty
                         : control.value != null;
+
                     if (!hasValue) return child!;
+
+                    final iconPassword = hideValue
+                        ? Icons.visibility_outlined
+                        : Icons.visibility_off_outlined;
                     return IconButton(
-                      onPressed: () {},
-                      icon: const Icon(Icons.close_rounded),
+                      onPressed: () {
+                        if (isObscureTextField) {
+                          setState(() => hideValue = !hideValue);
+                          return;
+                        }
+                        control.resetNoticeably();
+                      },
+                      icon: Icon(
+                        isObscureTextField ? iconPassword : Icons.close_rounded,
+                      ),
                     );
                   },
                   child: const SizedBox(),
@@ -103,7 +122,7 @@ class _FormTextFieldState<T extends Object> extends State<FormTextField<T>> {
               keyboardType: widget.keyboardType,
               textCapitalization: widget.textCapitalization,
               maxLines: widget.maxLines,
-              obscureText: widget.obscureText,
+              obscureText: isObscureTextField ? hideValue : widget.obscureText,
               onTapOutside: (_) => FocusScope.of(context).unfocus(),
             );
           },

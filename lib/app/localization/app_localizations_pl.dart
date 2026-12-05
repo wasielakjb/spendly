@@ -76,4 +76,28 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get registerLoginNowLabel => 'Zaloguj się';
+
+  @override
+  String get responseDialogSuccessLabel => 'Sukces';
+
+  @override
+  String get responseDialogWarningLabel => 'Ostrzeżenie';
+
+  @override
+  String get responseDialogErrorLabel => 'Błąd';
+
+  @override
+  String get responseDialogInfoLabel => 'Informacja';
+
+  @override
+  String get responseDialogActionRedirectToAnotherScreen => 'Kontynuuj';
+
+  @override
+  String get responseDialogActionPopToPreviousScreen => 'Wróć';
+
+  @override
+  String get responseDialogActionBackToCurrentScreen => 'Anuluj';
+
+  @override
+  String get responseDialogActionTryAgain => 'Spróbuj ponownie';
 }

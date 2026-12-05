@@ -229,6 +229,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in'**
   String get registerLoginNowLabel;
+
+  /// No description provided for @responseDialogSuccessLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get responseDialogSuccessLabel;
+
+  /// No description provided for @responseDialogWarningLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get responseDialogWarningLabel;
+
+  /// No description provided for @responseDialogErrorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get responseDialogErrorLabel;
+
+  /// No description provided for @responseDialogInfoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get responseDialogInfoLabel;
+
+  /// No description provided for @responseDialogActionRedirectToAnotherScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get responseDialogActionRedirectToAnotherScreen;
+
+  /// No description provided for @responseDialogActionPopToPreviousScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get responseDialogActionPopToPreviousScreen;
+
+  /// No description provided for @responseDialogActionBackToCurrentScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get responseDialogActionBackToCurrentScreen;
+
+  /// No description provided for @responseDialogActionTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get responseDialogActionTryAgain;
 }
 
 class _AppLocalizationsDelegate

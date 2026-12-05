@@ -3,9 +3,10 @@ import 'package:spendly/app/router/app_router.gr.dart';
 
 abstract class AuthRoutes {
   static List<AutoRoute> routes = [
-    AutoRoute(
+    CustomRoute<void>(
       path: '/auth',
       page: AuthRoute.page,
+      transitionsBuilder: TransitionsBuilders.noTransition,
     ),
     AutoRoute(
       path: '/login',

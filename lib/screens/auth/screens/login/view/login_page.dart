@@ -12,9 +12,14 @@ import 'package:spendly/extensions/l10n_extension.dart';
 import 'package:spendly/extensions/text_style_getters_extension.dart';
 import 'package:spendly/screens/auth/screens/login/cubit/login_form_cubit.dart';
 import 'package:spendly/screens/auth/screens/login/form_builders/login_form_keys.dart';
+import 'package:spendly/templates/any_button_content.dart';
 import 'package:spendly/templates/form/layout/form_sliver_gap.dart';
 import 'package:spendly/templates/form/widgets/form_text_field.dart';
 import 'package:spendly/templates/labeled_divider.dart';
+import 'package:spendly/templates/response_dialog/model/response_dialog_action.dart';
+import 'package:spendly/templates/response_dialog/model/response_dialog_type.dart';
+import 'package:spendly/templates/response_dialog/response_dialog.dart';
+import 'package:spendly/templates/response_dialog/widget/response_dialog_action_wgt.dart';
 
 typedef _K = LoginFormKeys;
 
@@ -39,7 +44,35 @@ class LoginPage extends StatelessWidget implements AutoRouteWrapper {
     return Scaffold(
       body: SafeArea(
         child: BlocConsumer<LoginFormCubit, LoginFormState>(
-          listener: (context, state) {},
+          listenWhen: (previous, current) => current.isError,
+          listener: (context, state) async {
+            final res =
+                await showModalBottomSheet<ResponseDialogAction>(
+                  context: context,
+                  requestFocus: false,
+                  builder: (_) => ResponseDialog(
+                    type: ResponseDialogType.Error,
+                    message: (state.status as ErrorLoginFormStatus).message!,
+                    content: (type) => [
+                      ResponseDialogActionWidget(
+                        action: ResponseDialogAction.BackToCurrentScreen,
+                        type: type,
+                      ),
+                      ResponseDialogActionWidget(
+                        action: ResponseDialogAction.TryAgain,
+                        type: type,
+                        primary: false,
+                      ),
+                    ],
+                  ),
+                ) ??
+                ResponseDialogAction.BackToCurrentScreen;
+            if (!context.mounted) return;
+            FocusManager.instance.primaryFocus?.unfocus();
+            if (res == ResponseDialogAction.TryAgain) {
+              await cubit.submit();
+            }
+          },
           builder: (context, state) => Skeletonizer(
             enabled: !state.initialized,
             child: ReactiveForm(
@@ -70,11 +103,17 @@ class LoginPage extends StatelessWidget implements AutoRouteWrapper {
                     FormTextField<String>(
                       formControlName: _K.email,
                       placeholder: l10n.loginEmailPlaceholder,
+                      textCapitalization: TextCapitalization.none,
+                      keyboardType: TextInputType.emailAddress,
+                      autofillHints: const [AutofillHints.email],
                     ),
                     const FormSliverGap(16),
                     FormTextField<String>(
                       formControlName: _K.password,
                       placeholder: l10n.loginPasswordPlaceholder,
+                      textCapitalization: TextCapitalization.none,
+                      keyboardType: TextInputType.visiblePassword,
+                      autofillHints: const [AutofillHints.password],
                     ),
                     const FormSliverGap(16),
                     SliverToBoxAdapter(
@@ -92,8 +131,11 @@ class LoginPage extends StatelessWidget implements AutoRouteWrapper {
                     const FormSliverGap(32),
                     SliverToBoxAdapter(
                       child: FilledButton(
-                        onPressed: cubit.submit,
-                        child: Text(l10n.loginSubmit),
+                        onPressed: state.isPending ? null : cubit.submit,
+                        child: AnyButtonContent(
+                          text: l10n.loginSubmit,
+                          pending: state.isPending,
+                        ),
                       ),
                     ),
                     const FormSliverGap(48),
