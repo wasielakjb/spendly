@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:spendly/extensions/reactive_form_extension.dart';
@@ -55,8 +56,14 @@ class LoginFormCubit extends Cubit<LoginFormState> {
     try {
       await repository.signWithGoogle();
       emit(state.copyWith(status: SuccessLoginFormStatus()));
-    } on FirebaseAuthException catch (e) {
-      emit(state.copyWith(status: ErrorLoginFormStatus(message: e.message)));
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        emit(state.copyWith(status: InitialLoginFormStatus()));
+        return;
+      }
+      emit(
+        state.copyWith(status: ErrorLoginFormStatus(message: e.description)),
+      );
     }
   }
 
