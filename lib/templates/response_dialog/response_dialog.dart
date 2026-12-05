@@ -1,19 +1,36 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:spendly/extensions/l10n_extension.dart';
 import 'package:spendly/extensions/text_style_getters_extension.dart';
+import 'package:spendly/templates/response_dialog/model/response_dialog_action.dart';
 import 'package:spendly/templates/response_dialog/model/response_dialog_type.dart';
 
 class ResponseDialog extends StatelessWidget {
-  const ResponseDialog({
+  const ResponseDialog._({
     required this.type,
     required this.message,
-    this.content,
-    super.key,
+    required this.content,
   });
 
   final ResponseDialogType type;
   final String message;
   final List<Widget>? Function(ResponseDialogType)? content;
+
+  static Future<ResponseDialogAction?> show(
+    BuildContext context, {
+    required ResponseDialogType type,
+    required String message,
+    required List<Widget>? Function(ResponseDialogType)? content,
+  }) {
+    return showModalBottomSheet<ResponseDialogAction>(
+      context: context,
+      requestFocus: false,
+      builder: (_) => ResponseDialog._(
+        type: type,
+        message: message,
+        content: content,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

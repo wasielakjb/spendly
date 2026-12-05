@@ -11,9 +11,14 @@ import 'package:spendly/extensions/l10n_extension.dart';
 import 'package:spendly/extensions/text_style_getters_extension.dart';
 import 'package:spendly/screens/auth/screens/register/cubit/register_form_cubit.dart';
 import 'package:spendly/screens/auth/screens/register/form_builders/register_form_keys.dart';
+import 'package:spendly/templates/any_button_content.dart';
 import 'package:spendly/templates/form/layout/form_sliver_gap.dart';
 import 'package:spendly/templates/form/widgets/form_text_field.dart';
 import 'package:spendly/templates/labeled_divider.dart';
+import 'package:spendly/templates/response_dialog/model/response_dialog_action.dart';
+import 'package:spendly/templates/response_dialog/model/response_dialog_type.dart';
+import 'package:spendly/templates/response_dialog/response_dialog.dart';
+import 'package:spendly/templates/response_dialog/widget/response_dialog_action_wgt.dart';
 
 typedef _K = RegisterFormKeys;
 
@@ -38,7 +43,30 @@ class RegisterPage extends StatelessWidget implements AutoRouteWrapper {
     return Scaffold(
       body: SafeArea(
         child: BlocConsumer<RegisterFormCubit, RegisterFormState>(
-          listener: (context, state) {},
+          listenWhen: (previous, current) => current.isError,
+          listener: (context, state) async {
+            final res = await ResponseDialog.show(
+              context,
+              type: ResponseDialogType.Error,
+              message: (state.status as ErrorRegisterFormStatus).message!,
+              content: (type) => [
+                ResponseDialogActionWidget(
+                  type: type,
+                  primary: false,
+                  action: ResponseDialogAction.BackToCurrentScreen,
+                ),
+                ResponseDialogActionWidget(
+                  type: type,
+                  action: ResponseDialogAction.TryAgain,
+                ),
+              ],
+            );
+            if (!context.mounted) return;
+            FocusManager.instance.primaryFocus?.unfocus();
+            if (res == ResponseDialogAction.TryAgain) {
+              await cubit.submit();
+            }
+          },
           builder: (context, state) => Skeletonizer(
             enabled: !state.initialized,
             child: ReactiveForm(
@@ -100,8 +128,11 @@ class RegisterPage extends StatelessWidget implements AutoRouteWrapper {
                     const FormSliverGap(32),
                     SliverToBoxAdapter(
                       child: FilledButton(
-                        onPressed: cubit.submit,
-                        child: Text(l10n.registerSubmit),
+                        onPressed: state.isPending ? null : cubit.submit,
+                        child: AnyButtonContent(
+                          text: l10n.registerSubmit,
+                          pending: state.isPending,
+                        ),
                       ),
                     ),
                     const FormSliverGap(48),

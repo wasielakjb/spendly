@@ -23,10 +23,10 @@ class ResponseDialogActionWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return FilledButton(
       style: FilledButton.styleFrom(
-        backgroundColor: !primary
+        backgroundColor: primary
             ? type.resolveColor(context).withValues(alpha: 0.1)
             : context.surfaceContainer,
-        foregroundColor: !primary
+        foregroundColor: primary
             ? type.resolveColor(context)
             : context.outline,
       ),

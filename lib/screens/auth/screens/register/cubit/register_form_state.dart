@@ -16,6 +16,10 @@ class RegisterFormState extends Equatable {
   final bool initialized;
   final RegisterFormStatus status;
 
+  bool get isPending => status is PendingRegisterFormStatus;
+
+  bool get isError => status is ErrorRegisterFormStatus;
+
   RegisterFormState copyWith({
     bool? initialized,
     RegisterFormStatus? status,
