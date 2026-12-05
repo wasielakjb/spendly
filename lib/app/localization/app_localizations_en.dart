@@ -50,7 +50,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerTitle => 'Create an Account';
 
   @override
-  String get registerSubtitle => 'Sign up to manage your money smarter,';
+  String get registerSubtitle => 'Sign up to manage your money smarter.';
 
   @override
   String get registerUsernamePlaceholder => 'Enter your username';

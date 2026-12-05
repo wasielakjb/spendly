@@ -51,12 +51,12 @@ class RegisterPage extends StatelessWidget implements AutoRouteWrapper {
                     const SliverAppBar(automaticallyImplyLeading: false),
                     SliverToBoxAdapter(
                       child: Column(
-                        spacing: 4,
+                        spacing: 8,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             l10n.registerTitle,
-                            style: context.headlineLarge,
+                            style: context.headlineLarge.copyWith(fontSize: 38),
                           ),
                           Text(
                             l10n.registerSubtitle,

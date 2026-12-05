@@ -179,7 +179,7 @@ abstract class AppLocalizations {
   /// No description provided for @registerSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Sign up to manage your money smarter,'**
+  /// **'Sign up to manage your money smarter.'**
   String get registerSubtitle;
 
   /// No description provided for @registerUsernamePlaceholder.
