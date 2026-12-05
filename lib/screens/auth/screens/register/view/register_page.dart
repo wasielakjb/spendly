@@ -5,7 +5,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-import 'package:spendly/app/router/app_router.gr.dart';
 import 'package:spendly/di.dart';
 import 'package:spendly/extensions/color_scheme_getters_extension.dart';
 import 'package:spendly/extensions/l10n_extension.dart';
@@ -32,18 +31,6 @@ class RegisterPage extends StatelessWidget implements AutoRouteWrapper {
     );
   }
 
-  Future<void> _navigateToLogin(BuildContext context) async {
-    final hasRoute = context.router.stack.any(
-      (route) => route.name == LoginRoute.name,
-    );
-
-    if (hasRoute) {
-      await context.maybePop();
-    } else {
-      await context.pushRoute(const LoginRoute());
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -61,26 +48,24 @@ class RegisterPage extends StatelessWidget implements AutoRouteWrapper {
                 child: CustomScrollView(
                   physics: const NeverScrollableScrollPhysics(),
                   slivers: [
-                    SliverAppBar(
-                      pinned: true,
-                      expandedHeight: kToolbarHeight + 96,
-                      collapsedHeight: kToolbarHeight + 96,
-                      backgroundColor: context.surface,
-                      surfaceTintColor: Colors.transparent,
-                      leading: BackButton(
-                        onPressed: () => context.router.popUntilRouteWithName(
-                          AuthRoute.name,
-                        ),
-                      ),
-                      flexibleSpace: FlexibleSpaceBar(
-                        titlePadding: const EdgeInsets.all(20),
-                        title: Text(
-                          l10n.registerTitle,
-                          style: context.headlineLarge,
-                        ),
+                    const SliverAppBar(automaticallyImplyLeading: false),
+                    SliverToBoxAdapter(
+                      child: Column(
+                        spacing: 4,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.registerTitle,
+                            style: context.headlineLarge,
+                          ),
+                          Text(
+                            l10n.registerSubtitle,
+                            style: context.titleMedium,
+                          ),
+                        ],
                       ),
                     ),
-                    const FormSliverGap(32),
+                    const FormSliverGap(48),
                     FormTextField<String>(
                       formControlName: _K.username,
                       placeholder: l10n.registerUsernamePlaceholder,
@@ -123,10 +108,13 @@ class RegisterPage extends StatelessWidget implements AutoRouteWrapper {
                     const FormSliverGap(32),
                     SliverToBoxAdapter(
                       child: Row(
-                        spacing: 20,
+                        spacing: 12,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              shape: const CircleBorder(),
+                            ),
                             onPressed: cubit.registerWithGoogle,
                             child: SvgPicture.asset(
                               'assets/icons/google.svg',
@@ -134,6 +122,9 @@ class RegisterPage extends StatelessWidget implements AutoRouteWrapper {
                             ),
                           ),
                           OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              shape: const CircleBorder(),
+                            ),
                             onPressed: cubit.registerWithApple,
                             child: SvgPicture.asset(
                               'assets/icons/apple.svg',
@@ -161,7 +152,7 @@ class RegisterPage extends StatelessWidget implements AutoRouteWrapper {
                                 text: l10n.registerLoginNowLabel,
                                 style: TextStyle(color: context.primary),
                                 recognizer: TapGestureRecognizer()
-                                  ..onTap = () => _navigateToLogin(context),
+                                  ..onTap = context.maybePop,
                               ),
                             ],
                           ),
@@ -175,7 +166,6 @@ class RegisterPage extends StatelessWidget implements AutoRouteWrapper {
           ),
         ),
       ),
-    
     );
   }
 }

@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:spendly/app/router/app_router.gr.dart';
-import 'package:spendly/extensions/color_scheme_getters_extension.dart';
 import 'package:spendly/extensions/l10n_extension.dart';
 import 'package:spendly/extensions/text_style_getters_extension.dart';
 
@@ -15,39 +14,32 @@ class AuthPage extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SvgPicture.asset('assets/personal_finance.svg'),
-              const SizedBox(height: 42),
+              Expanded(
+                flex: 3,
+                child: SvgPicture.asset(
+                  'assets/onboarding_finance.svg',
+                ),
+              ),
+              const SizedBox(height: 32),
               Text(
                 context.l10n.authTitle,
-                style: context.displaySmall.copyWith(color: context.primary),
+                style: context.headlineLarge,
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 20),
               Text(
                 context.l10n.authSubtile,
-                style: context.labelLarge,
+                style: context.titleMedium,
                 textAlign: TextAlign.center,
               ),
               const Spacer(),
-              Row(
-                spacing: 32,
-                children: [
-                  Expanded(
-                    child: TextButton(
-                      onPressed: () => context.pushRoute(const RegisterRoute()),
-                      child: Text(context.l10n.authRegisterPageSubmit),
-                    ),
-                  ),
-                  Expanded(
-                    child: FilledButton(
-                      onPressed: () => context.pushRoute(const LoginRoute()),
-                      child: Text(context.l10n.authLoginPageSubmit),
-                    ),
-                  ),
-                ],
+              FilledButton(
+                onPressed: () => context.pushRoute(const LoginRoute()),
+                child: Text(context.l10n.authSubmit),
               ),
             ],
           ),

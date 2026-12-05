@@ -32,18 +32,6 @@ class LoginPage extends StatelessWidget implements AutoRouteWrapper {
     );
   }
 
-  Future<void> _navigateToRegister(BuildContext context) async {
-    final hasRoute = context.router.stack.any(
-      (route) => route.name == RegisterRoute.name,
-    );
-
-    if (hasRoute) {
-      await context.maybePop();
-    } else {
-      await context.pushRoute(const RegisterRoute());
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -61,26 +49,24 @@ class LoginPage extends StatelessWidget implements AutoRouteWrapper {
                 child: CustomScrollView(
                   physics: const NeverScrollableScrollPhysics(),
                   slivers: [
-                    SliverAppBar(
-                      pinned: true,
-                      expandedHeight: kToolbarHeight + 96,
-                      collapsedHeight: kToolbarHeight + 96,
-                      backgroundColor: context.surface,
-                      surfaceTintColor: Colors.transparent,
-                      leading: BackButton(
-                        onPressed: () => context.router.popUntilRouteWithName(
-                          AuthRoute.name,
-                        ),
-                      ),
-                      flexibleSpace: FlexibleSpaceBar(
-                        titlePadding: const EdgeInsets.all(20),
-                        title: Text(
-                          l10n.loginTitle,
-                          style: context.headlineLarge,
-                        ),
+                    const SliverAppBar(automaticallyImplyLeading: false),
+                    SliverToBoxAdapter(
+                      child: Column(
+                        spacing: 4,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.loginTitle,
+                            style: context.headlineLarge,
+                          ),
+                          Text(
+                            l10n.loginSubtitle,
+                            style: context.titleMedium,
+                          ),
+                        ],
                       ),
                     ),
-                    const FormSliverGap(32),
+                    const FormSliverGap(48),
                     FormTextField<String>(
                       formControlName: _K.email,
                       placeholder: l10n.loginEmailPlaceholder,
@@ -117,10 +103,13 @@ class LoginPage extends StatelessWidget implements AutoRouteWrapper {
                     const FormSliverGap(32),
                     SliverToBoxAdapter(
                       child: Row(
-                        spacing: 20,
+                        spacing: 12,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              shape: const CircleBorder(),
+                            ),
                             onPressed: cubit.signInWithGoogle,
                             child: SvgPicture.asset(
                               'assets/icons/google.svg',
@@ -128,6 +117,9 @@ class LoginPage extends StatelessWidget implements AutoRouteWrapper {
                             ),
                           ),
                           OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              shape: const CircleBorder(),
+                            ),
                             onPressed: cubit.signInWithApple,
                             child: SvgPicture.asset(
                               'assets/icons/apple.svg',
@@ -155,7 +147,8 @@ class LoginPage extends StatelessWidget implements AutoRouteWrapper {
                                 text: l10n.loginRegisterNowLabel,
                                 style: TextStyle(color: context.primary),
                                 recognizer: TapGestureRecognizer()
-                                  ..onTap = () => _navigateToRegister(context),
+                                  ..onTap = () =>
+                                      context.pushRoute(const RegisterRoute()),
                               ),
                             ],
                           ),

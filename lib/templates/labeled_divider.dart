@@ -5,7 +5,7 @@ import 'package:spendly/extensions/text_style_getters_extension.dart';
 class LabeledDivider extends StatelessWidget {
   const LabeledDivider(
     this.label, {
-    this.spacing = 12,
+    this.spacing = 20,
     this.color,
     super.key,
   });
@@ -19,12 +19,16 @@ class LabeledDivider extends StatelessWidget {
     return Row(
       spacing: spacing,
       children: [
-        const Expanded(child: Divider()),
+        const Expanded(
+          child: Divider(indent: 48),
+        ),
         Text(
           label,
           style: context.labelLarge.copyWith(color: color ?? context.outline),
         ),
-        const Expanded(child: Divider()),
+        const Expanded(
+          child: Divider(endIndent: 48),
+        ),
       ],
     );
   }

@@ -9,26 +9,27 @@ class AppLocalizationsPl extends AppLocalizations {
   AppLocalizationsPl([String locale = 'pl']) : super(locale);
 
   @override
-  String get authTitle => 'Przejmij kontrolę nad swoimi pieniędzmi już dziś';
+  String get authTitle => 'Zobacz wszystkie swoje finanse w jednym miejscu';
 
   @override
   String get authSubtile =>
-      'Zarządzaj wszystkimi swoimi finansami w jednym miejscu i przejmij kontrolę nad swoimi wydatkami';
+      'Zarządzaj saldem, kartami, transakcjami, płatnościami i nie tylko z jednego ekranu.';
 
   @override
-  String get authRegisterPageSubmit => 'Zarejestruj się';
+  String get authSubmit => 'Rozpocznij';
 
   @override
-  String get authLoginPageSubmit => 'Zaloguj się';
+  String get loginTitle => 'Witamy w Spendly';
 
   @override
-  String get loginTitle => 'Witaj ponownie! Miło znów Cię widzieć!';
+  String get loginSubtitle =>
+      'Zaloguj się, aby zarządzać swoimi finansami i podejmować mądre decyzje finansowe.';
 
   @override
-  String get loginEmailPlaceholder => 'Adres e-mail';
+  String get loginEmailPlaceholder => 'Wprowadź adres e-mail';
 
   @override
-  String get loginPasswordPlaceholder => 'Hasło';
+  String get loginPasswordPlaceholder => 'Wprowadź hasło';
 
   @override
   String get loginForgotPasswordLabel => 'Nie pamiętasz hasła?';
@@ -37,7 +38,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get loginSubmit => 'Zaloguj się';
 
   @override
-  String get loginContinueWithLabel => 'Lub kontynuuj przez';
+  String get loginContinueWithLabel => 'lub kontynuuj przez';
 
   @override
   String get loginNoAccountLabel => 'Nie masz jeszcze konta?';
@@ -46,16 +47,20 @@ class AppLocalizationsPl extends AppLocalizations {
   String get loginRegisterNowLabel => 'Zarejestruj się';
 
   @override
-  String get registerTitle => 'Cześć! Zarejestruj się, aby rozpocząć';
+  String get registerTitle => 'Utwórz konto';
 
   @override
-  String get registerUsernamePlaceholder => 'Nazwa użytkownika';
+  String get registerSubtitle =>
+      'Zarejestruj się, aby mądrzej zarządzać swoimi finansami.';
 
   @override
-  String get registerEmailPlaceholder => 'Adres e-mail';
+  String get registerUsernamePlaceholder => 'Wprowadź nazwę użytkownika';
 
   @override
-  String get registerPasswordPlaceholder => 'Hasło';
+  String get registerEmailPlaceholder => 'Wprowadź adres e-mail';
+
+  @override
+  String get registerPasswordPlaceholder => 'Wprowadź hasło';
 
   @override
   String get registerConfirmPasswordPlaceholder => 'Potwierdź hasło';
@@ -64,7 +69,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get registerSubmit => 'Zarejestruj się';
 
   @override
-  String get registerContinueWithLabel => 'Lub kontynuuj przez';
+  String get registerContinueWithLabel => 'lub kontynuuj przez';
 
   @override
   String get registerHaveAccountLabel => 'Masz już konto?';

@@ -9,66 +9,70 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get authTitle => 'Take Control of Your Money Today';
+  String get authTitle => 'See All Your Money in One Place';
 
   @override
   String get authSubtile =>
-      'Explore all your finances in one place and take control of your spending';
+      'Control your balance, cards, transactions, payments and more from a single screen.';
 
   @override
-  String get authRegisterPageSubmit => 'Register';
+  String get authSubmit => 'Get Started';
 
   @override
-  String get authLoginPageSubmit => 'Login';
+  String get loginTitle => 'Welcome to Spendly';
 
   @override
-  String get loginTitle => 'Welcome back! Glad to see you, Again!';
+  String get loginSubtitle =>
+      'Sign in to manage your money and make smart financial decisions.';
 
   @override
-  String get loginEmailPlaceholder => 'Email';
+  String get loginEmailPlaceholder => 'Enter your email';
 
   @override
-  String get loginPasswordPlaceholder => 'Password';
+  String get loginPasswordPlaceholder => 'Enter your password';
 
   @override
   String get loginForgotPasswordLabel => 'Forgot password?';
 
   @override
-  String get loginSubmit => 'Login';
+  String get loginSubmit => 'Sign in';
 
   @override
-  String get loginContinueWithLabel => 'Or continue with';
+  String get loginContinueWithLabel => 'or continue with';
 
   @override
   String get loginNoAccountLabel => 'Don’t have an account?';
 
   @override
-  String get loginRegisterNowLabel => 'Register Now';
+  String get loginRegisterNowLabel => 'Sign up';
 
   @override
-  String get registerTitle => 'Hello! Register to get started';
+  String get registerTitle => 'Create an Account';
 
   @override
-  String get registerUsernamePlaceholder => 'Username';
+  String get registerSubtitle => 'Sign up to manage your money smarter,';
 
   @override
-  String get registerEmailPlaceholder => 'Email';
+  String get registerUsernamePlaceholder => 'Enter your username';
 
   @override
-  String get registerPasswordPlaceholder => 'Password';
+  String get registerEmailPlaceholder => 'Enter your email';
 
   @override
-  String get registerConfirmPasswordPlaceholder => 'Confirm password';
+  String get registerPasswordPlaceholder => 'Enter your password';
 
   @override
-  String get registerSubmit => 'Register';
+  String get registerConfirmPasswordPlaceholder => 'Confirm your password';
 
   @override
-  String get registerContinueWithLabel => 'Or continue with';
+  String get registerSubmit => 'Sign up';
 
   @override
-  String get registerHaveAccountLabel => 'Already have an account?';
+  String get registerContinueWithLabel => 'or continue with';
 
   @override
-  String get registerLoginNowLabel => 'Login Now';
+  String get registerHaveAccountLabel => 'Have An Account?';
+
+  @override
+  String get registerLoginNowLabel => 'Sign in';
 }

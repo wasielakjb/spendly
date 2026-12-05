@@ -101,43 +101,43 @@ abstract class AppLocalizations {
   /// No description provided for @authTitle.
   ///
   /// In en, this message translates to:
-  /// **'Take Control of Your Money Today'**
+  /// **'See All Your Money in One Place'**
   String get authTitle;
 
   /// No description provided for @authSubtile.
   ///
   /// In en, this message translates to:
-  /// **'Explore all your finances in one place and take control of your spending'**
+  /// **'Control your balance, cards, transactions, payments and more from a single screen.'**
   String get authSubtile;
 
-  /// No description provided for @authRegisterPageSubmit.
+  /// No description provided for @authSubmit.
   ///
   /// In en, this message translates to:
-  /// **'Register'**
-  String get authRegisterPageSubmit;
-
-  /// No description provided for @authLoginPageSubmit.
-  ///
-  /// In en, this message translates to:
-  /// **'Login'**
-  String get authLoginPageSubmit;
+  /// **'Get Started'**
+  String get authSubmit;
 
   /// No description provided for @loginTitle.
   ///
   /// In en, this message translates to:
-  /// **'Welcome back! Glad to see you, Again!'**
+  /// **'Welcome to Spendly'**
   String get loginTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to manage your money and make smart financial decisions.'**
+  String get loginSubtitle;
 
   /// No description provided for @loginEmailPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Email'**
+  /// **'Enter your email'**
   String get loginEmailPlaceholder;
 
   /// No description provided for @loginPasswordPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Password'**
+  /// **'Enter your password'**
   String get loginPasswordPlaceholder;
 
   /// No description provided for @loginForgotPasswordLabel.
@@ -149,13 +149,13 @@ abstract class AppLocalizations {
   /// No description provided for @loginSubmit.
   ///
   /// In en, this message translates to:
-  /// **'Login'**
+  /// **'Sign in'**
   String get loginSubmit;
 
   /// No description provided for @loginContinueWithLabel.
   ///
   /// In en, this message translates to:
-  /// **'Or continue with'**
+  /// **'or continue with'**
   String get loginContinueWithLabel;
 
   /// No description provided for @loginNoAccountLabel.
@@ -167,61 +167,67 @@ abstract class AppLocalizations {
   /// No description provided for @loginRegisterNowLabel.
   ///
   /// In en, this message translates to:
-  /// **'Register Now'**
+  /// **'Sign up'**
   String get loginRegisterNowLabel;
 
   /// No description provided for @registerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Hello! Register to get started'**
+  /// **'Create an Account'**
   String get registerTitle;
+
+  /// No description provided for @registerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up to manage your money smarter,'**
+  String get registerSubtitle;
 
   /// No description provided for @registerUsernamePlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Username'**
+  /// **'Enter your username'**
   String get registerUsernamePlaceholder;
 
   /// No description provided for @registerEmailPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Email'**
+  /// **'Enter your email'**
   String get registerEmailPlaceholder;
 
   /// No description provided for @registerPasswordPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Password'**
+  /// **'Enter your password'**
   String get registerPasswordPlaceholder;
 
   /// No description provided for @registerConfirmPasswordPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Confirm password'**
+  /// **'Confirm your password'**
   String get registerConfirmPasswordPlaceholder;
 
   /// No description provided for @registerSubmit.
   ///
   /// In en, this message translates to:
-  /// **'Register'**
+  /// **'Sign up'**
   String get registerSubmit;
 
   /// No description provided for @registerContinueWithLabel.
   ///
   /// In en, this message translates to:
-  /// **'Or continue with'**
+  /// **'or continue with'**
   String get registerContinueWithLabel;
 
   /// No description provided for @registerHaveAccountLabel.
   ///
   /// In en, this message translates to:
-  /// **'Already have an account?'**
+  /// **'Have An Account?'**
   String get registerHaveAccountLabel;
 
   /// No description provided for @registerLoginNowLabel.
   ///
   /// In en, this message translates to:
-  /// **'Login Now'**
+  /// **'Sign in'**
   String get registerLoginNowLabel;
 }
 
