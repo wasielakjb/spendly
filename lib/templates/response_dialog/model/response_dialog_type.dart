@@ -9,10 +9,10 @@ enum ResponseDialogType {
   Info;
 
   IconData get resolveIcon => switch (this) {
-    Success => Icons.verified_outlined,
-    Warning => Icons.warning_amber_outlined,
-    Error => Icons.error_outline,
-    Info => Icons.info_outline,
+    Success => Icons.verified,
+    Warning => Icons.warning_amber,
+    Error => Icons.error,
+    Info => Icons.info,
   };
 
   Color resolveColor(BuildContext context) => switch (this) {

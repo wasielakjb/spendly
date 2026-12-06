@@ -230,6 +230,54 @@ abstract class AppLocalizations {
   /// **'Sign in'**
   String get registerLoginNowLabel;
 
+  /// No description provided for @forgotPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password?'**
+  String get forgotPasswordTitle;
+
+  /// No description provided for @forgotPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t worry! It occurs. Please enter the email address linked with your account.'**
+  String get forgotPasswordSubtitle;
+
+  /// No description provided for @forgotPasswordEmailPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get forgotPasswordEmailPlaceholder;
+
+  /// No description provided for @forgotPasswordSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get forgotPasswordSubmit;
+
+  /// No description provided for @forgotPasswordRememberPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember Password?'**
+  String get forgotPasswordRememberPasswordLabel;
+
+  /// No description provided for @forgotPasswordLoginLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get forgotPasswordLoginLabel;
+
+  /// No description provided for @forgotPasswordSuccessResponseMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ve sent an email with a password reset link to your email address. Please check your inbox.'**
+  String get forgotPasswordSuccessResponseMessage;
+
+  /// No description provided for @forgotPasswordSuccessResponseBackPreviousScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Login'**
+  String get forgotPasswordSuccessResponseBackPreviousScreen;
+
   /// No description provided for @responseDialogSuccessLabel.
   ///
   /// In en, this message translates to:

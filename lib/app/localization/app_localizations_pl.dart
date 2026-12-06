@@ -78,6 +78,33 @@ class AppLocalizationsPl extends AppLocalizations {
   String get registerLoginNowLabel => 'Zaloguj się';
 
   @override
+  String get forgotPasswordTitle => 'Nie pamiętasz hasła?';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      'Nie martw się! To się zdarza. Wpisz adres e-mail powiązany z Twoim kontem.';
+
+  @override
+  String get forgotPasswordEmailPlaceholder => 'Wpisz adres e-mail';
+
+  @override
+  String get forgotPasswordSubmit => 'Zresetuj hasło';
+
+  @override
+  String get forgotPasswordRememberPasswordLabel => 'Pamiętasz hasło?';
+
+  @override
+  String get forgotPasswordLoginLabel => 'Zaloguj się';
+
+  @override
+  String get forgotPasswordSuccessResponseMessage =>
+      'Wysłaliśmy wiadomość z linkiem do resetowania hasła na podany adres e-mail. Sprawdź swoją skrzynkę odbiorczą.';
+
+  @override
+  String get forgotPasswordSuccessResponseBackPreviousScreen =>
+      'Wróć do logowania';
+
+  @override
   String get responseDialogSuccessLabel => 'Sukces';
 
   @override

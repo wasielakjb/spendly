@@ -45,6 +45,9 @@ class LoginFormCubit extends Cubit<LoginFormState> {
     try {
       final request = mapBeforeSubmit();
       await repository.login(request);
+      formGroup
+        ..markAsPristine()
+        ..markAsUntouched();
       emit(state.copyWith(status: SuccessLoginFormStatus()));
     } on FirebaseAuthException catch (e) {
       emit(state.copyWith(status: ErrorLoginFormStatus(message: e.message)));

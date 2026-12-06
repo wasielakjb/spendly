@@ -36,6 +36,38 @@ class RegisterPage extends StatelessWidget implements AutoRouteWrapper {
     );
   }
 
+  Future<void> _onErrorResponse(
+    BuildContext context, {
+    required String message,
+    required VoidCallback onTryAgain,
+  }) async {
+    final res = await ResponseDialog.show(
+      context,
+      type: ResponseDialogType.Error,
+      message: message,
+      content: (type) => [
+        ResponseDialogActionWidget(
+          type: type,
+          primary: false,
+          action: ResponseDialogAction.BackToCurrentScreen,
+        ),
+        ResponseDialogActionWidget(
+          type: type,
+          action: ResponseDialogAction.TryAgain,
+        ),
+      ],
+    );
+
+    if (!context.mounted) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    switch (res) {
+      case ResponseDialogAction.TryAgain:
+        onTryAgain.call();
+      case _:
+        break;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -44,29 +76,11 @@ class RegisterPage extends StatelessWidget implements AutoRouteWrapper {
       body: SafeArea(
         child: BlocConsumer<RegisterFormCubit, RegisterFormState>(
           listenWhen: (previous, current) => current.isError,
-          listener: (context, state) async {
-            final res = await ResponseDialog.show(
-              context,
-              type: ResponseDialogType.Error,
-              message: (state.status as ErrorRegisterFormStatus).message!,
-              content: (type) => [
-                ResponseDialogActionWidget(
-                  type: type,
-                  primary: false,
-                  action: ResponseDialogAction.BackToCurrentScreen,
-                ),
-                ResponseDialogActionWidget(
-                  type: type,
-                  action: ResponseDialogAction.TryAgain,
-                ),
-              ],
-            );
-            if (!context.mounted) return;
-            FocusManager.instance.primaryFocus?.unfocus();
-            if (res == ResponseDialogAction.TryAgain) {
-              await cubit.submit();
-            }
-          },
+          listener: (context, state) => _onErrorResponse(
+            context,
+            message: (state.status as ErrorRegisterFormStatus).message!,
+            onTryAgain: cubit.submit,
+          ),
           builder: (context, state) => Skeletonizer(
             enabled: !state.initialized,
             child: ReactiveForm(

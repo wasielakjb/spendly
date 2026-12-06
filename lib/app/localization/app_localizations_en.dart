@@ -77,6 +77,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerLoginNowLabel => 'Sign in';
 
   @override
+  String get forgotPasswordTitle => 'Forgot Password?';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      'Don\'t worry! It occurs. Please enter the email address linked with your account.';
+
+  @override
+  String get forgotPasswordEmailPlaceholder => 'Enter your email';
+
+  @override
+  String get forgotPasswordSubmit => 'Reset password';
+
+  @override
+  String get forgotPasswordRememberPasswordLabel => 'Remember Password?';
+
+  @override
+  String get forgotPasswordLoginLabel => 'Login';
+
+  @override
+  String get forgotPasswordSuccessResponseMessage =>
+      'We\'ve sent an email with a password reset link to your email address. Please check your inbox.';
+
+  @override
+  String get forgotPasswordSuccessResponseBackPreviousScreen => 'Back to Login';
+
+  @override
   String get responseDialogSuccessLabel => 'Success';
 
   @override

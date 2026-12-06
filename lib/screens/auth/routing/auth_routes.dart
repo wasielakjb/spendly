@@ -13,6 +13,10 @@ abstract class AuthRoutes {
       page: LoginRoute.page,
     ),
     AutoRoute(
+      path: '/forgot-password',
+      page: ForgotPasswordRoute.page,
+    ),
+    AutoRoute(
       path: '/register',
       page: RegisterRoute.page,
     ),
