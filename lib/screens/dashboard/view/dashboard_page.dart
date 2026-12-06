@@ -4,8 +4,8 @@ import 'package:spendly/di.dart';
 import 'package:spendly/features/auth/domain/repository/auth_repository.dart';
 
 @RoutePage()
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+class DashboardPage extends StatelessWidget {
+  const DashboardPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,6 +21,9 @@ class HomePage extends StatelessWidget {
             icon: const Icon(Icons.logout),
           ),
         ],
+      ),
+      body: const Center(
+        child: Text('DashboardPage'),
       ),
     );
   }
