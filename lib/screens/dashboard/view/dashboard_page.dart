@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:spendly/di.dart';
 import 'package:spendly/features/auth/domain/repository/auth_repository.dart';
+import 'package:spendly/templates/layout/bottom_navigation_bar/app_scaffold.dart';
 
 @RoutePage()
 class DashboardPage extends StatelessWidget {
@@ -9,7 +10,7 @@ class DashboardPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AppScaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
         actions: [
