@@ -10,13 +10,13 @@ import 'package:spendly/extensions/l10n_extension.dart';
 import 'package:spendly/extensions/text_style_getters_extension.dart';
 import 'package:spendly/screens/auth/screens/forgot_password/cubit/forgot_password_form_cubit.dart';
 import 'package:spendly/screens/auth/screens/forgot_password/form_builders/forgot_password_form_keys.dart';
-import 'package:spendly/templates/any_button_content.dart';
 import 'package:spendly/templates/form/layout/form_sliver_gap.dart';
 import 'package:spendly/templates/form/widgets/form_text_field.dart';
-import 'package:spendly/templates/response_dialog/model/response_dialog_action.dart';
-import 'package:spendly/templates/response_dialog/model/response_dialog_type.dart';
-import 'package:spendly/templates/response_dialog/response_dialog.dart';
-import 'package:spendly/templates/response_dialog/widget/response_dialog_action_wgt.dart';
+import 'package:spendly/templates/layout/response_dialog/model/response_dialog_action.dart';
+import 'package:spendly/templates/layout/response_dialog/model/response_dialog_type.dart';
+import 'package:spendly/templates/layout/response_dialog/response_dialog.dart';
+import 'package:spendly/templates/layout/response_dialog/widget/response_dialog_action_wgt.dart';
+import 'package:spendly/templates/layout/widget/any_button_content.dart';
 
 typedef _K = ForgotPasswordFormKeys;
 

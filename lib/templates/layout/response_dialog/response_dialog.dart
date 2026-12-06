@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:spendly/extensions/l10n_extension.dart';
 import 'package:spendly/extensions/text_style_getters_extension.dart';
-import 'package:spendly/templates/response_dialog/model/response_dialog_action.dart';
-import 'package:spendly/templates/response_dialog/model/response_dialog_type.dart';
+import 'package:spendly/templates/layout/response_dialog/model/response_dialog_action.dart';
+import 'package:spendly/templates/layout/response_dialog/model/response_dialog_type.dart';
 
 class ResponseDialog extends StatelessWidget {
   const ResponseDialog._({
