@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:reicons/reicons.dart';
 import 'package:spendly/app/router/app_router.gr.dart';
 import 'package:spendly/extensions/color_scheme_getters_extension.dart';
 
@@ -11,7 +12,7 @@ class AppNavigationBar extends StatelessWidget {
     return Align(
       alignment: AlignmentGeometry.bottomCenter,
       child: Container(
-        margin: const EdgeInsets.fromLTRB(28, 0, 28, 32),
+        margin: const EdgeInsets.only(bottom: 48),
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(99),
@@ -25,28 +26,28 @@ class AppNavigationBar extends StatelessWidget {
           ],
         ),
         child: const Row(
-          spacing: 4,
+          spacing: 32,
           mainAxisSize: MainAxisSize.min,
           children: [
             _NavigationBarItem(
               routeInfo: DashboardRoute(),
-              icon: Icons.home_outlined,
-              selectedIcon: Icons.home,
+              icon: ReiconIcons.home2,
+              selectedIcon: ReiconFilledIcons.home2,
             ),
             _NavigationBarItem(
               routeInfo: StatisticsRoute(),
-              icon: Icons.pie_chart_outline,
-              selectedIcon: Icons.pie_chart,
+              icon: ReiconIcons.chartPie,
+              selectedIcon: ReiconFilledIcons.chartPie,
             ),
             _NavigationBarItem(
               routeInfo: WalletRoute(),
-              icon: Icons.account_balance_wallet_outlined,
-              selectedIcon: Icons.account_balance_wallet,
+              icon: ReiconIcons.walletMoney,
+              selectedIcon: ReiconFilledIcons.walletMoney,
             ),
             _NavigationBarItem(
               routeInfo: ProfileRoute(),
-              icon: Icons.person_outline,
-              selectedIcon: Icons.person,
+              icon: ReiconIcons.user4,
+              selectedIcon: ReiconFilledIcons.user4,
             ),
           ],
         ),
@@ -69,25 +70,25 @@ class _NavigationBarItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isActive = context.router.current.name == routeInfo.routeName;
-    return Expanded(
-      child: Material(
-        color: isActive ? context.onSurface : null,
+    return Material(
+      color: isActive ? context.onSurface : null,
+      borderRadius: BorderRadius.circular(99),
+      child: InkWell(
+        onTap: isActive
+            ? null
+            : () => context.router.pushAndPopUntil(
+                routeInfo,
+                predicate: (route) => route.data?.name == DashboardRoute.name,
+              ),
         borderRadius: BorderRadius.circular(99),
-        child: InkWell(
-          onTap: isActive
-              ? null
-              : () => context.router.pushAndPopUntil(
-                  routeInfo,
-                  predicate: (route) => route.data?.name == DashboardRoute.name,
-                ),
-          borderRadius: BorderRadius.circular(99),
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Icon(
-              isActive ? selectedIcon : icon,
-              color: isActive ? context.surface : context.onSurface,
-              size: 28,
-            ),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Icon(
+            isActive ? selectedIcon : icon,
+            color: isActive
+                ? context.surface
+                : context.onSurface.withValues(alpha: 0.8),
+            size: 28,
           ),
         ),
       ),

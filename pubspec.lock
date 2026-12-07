@@ -869,6 +869,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.1"
+  reicons:
+    dependency: "direct main"
+    description:
+      name: reicons
+      sha256: "228bf7ed30f9a1c1eeb2c883b0d53e4f4d81ab7f5f53e710e9adf1f4b91daf73"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.0"
   shelf:
     dependency: transitive
     description:
