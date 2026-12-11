@@ -26,14 +26,7 @@ class UserAvatarWidget extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(width: 3, color: context.surface),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  context.primary,
-                  context.secondary,
-                ],
-              ),
+              color: context.primary,
             ),
             child: Text(
               user.username.substring(0, 1),
