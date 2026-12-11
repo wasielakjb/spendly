@@ -1,7 +1,9 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:injectable/injectable.dart';
+import 'package:rxdart/rxdart.dart';
 import 'package:spendly/features/auth/data/data_source/auth_remote_ds.dart';
 import 'package:spendly/features/auth/data/data_source/user_remote_ds.dart';
+import 'package:spendly/features/auth/data/mapper/auth_user_mapper.dart';
+import 'package:spendly/features/auth/domain/model/auth_user.dart';
 import 'package:spendly/features/auth/domain/model/login_credentials.dart';
 import 'package:spendly/features/auth/domain/repository/auth_repository.dart';
 import 'package:spendly/features/auth/domain/request/auth_user_request.dart';
@@ -17,7 +19,12 @@ class AuthRepositoryImpl implements AuthRepository {
   final UserRemoteDataSource userRemoteDS;
 
   @override
-  Stream<User?> get authStateChanges => authRemoteDS.authStateChanges;
+  Stream<AuthUser?> get userStream => authRemoteDS.authStateChanges
+      .switchMap((value) {
+        if (value == null) return Stream.value(null);
+        return userRemoteDS.watch(value.uid).map((res) => res?.asEntity());
+      })
+      .shareReplay(maxSize: 1);
 
   @override
   bool get isAuthenticated => authRemoteDS.currentUser != null;

@@ -1,8 +1,8 @@
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:spendly/features/auth/domain/model/auth_user.dart';
 import 'package:spendly/features/auth/domain/model/login_credentials.dart';
 
 abstract interface class AuthRepository {
-  Stream<User?> get authStateChanges;
+  Stream<AuthUser?> get userStream;
 
   bool get isAuthenticated;
 

@@ -71,7 +71,7 @@ class _NavigationBarItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final isActive = context.router.current.name == routeInfo.routeName;
     return Material(
-      color: isActive ? context.onSurface : null,
+      color: isActive ? context.primary : null,
       borderRadius: BorderRadius.circular(99),
       child: InkWell(
         onTap: isActive
