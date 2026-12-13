@@ -127,4 +127,64 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get responseDialogActionTryAgain => 'Spróbuj ponownie';
+
+  @override
+  String get settingsTitle => 'Ustawienia';
+
+  @override
+  String get settingsAccount => 'Account';
+
+  @override
+  String get settingsPersonalInformation => 'Dane osobowe';
+
+  @override
+  String get settingsChangePassword => 'Zmień hasło';
+
+  @override
+  String get settingsBiometricLogin => 'Logowanie biometryczne';
+
+  @override
+  String get settingsFinances => 'Finanse';
+
+  @override
+  String get settingsDefaultCurrency => 'Domyślna waluta';
+
+  @override
+  String get settingsTransactionCategories => 'Kategorie transakcji';
+
+  @override
+  String get settingsSavingsGoals => 'Cele oszczędnościowe';
+
+  @override
+  String get settingsAppSettings => 'Ustawienia aplikacji';
+
+  @override
+  String get settingsLanguage => 'Język';
+
+  @override
+  String get settingsAppearance => 'Wygląd';
+
+  @override
+  String get settingsLogOut => 'Wyloguj się';
+
+  @override
+  String get settingsThemeSheetHeader => 'Zmień motyw';
+
+  @override
+  String get settingsThemeSystem => 'Systemowy';
+
+  @override
+  String get settingsthemeLight => 'Jasny';
+
+  @override
+  String get settingsthemeDark => 'Ciemny';
+
+  @override
+  String get settingsLanguageSheetHeader => 'Zmień język';
+
+  @override
+  String get settingsLanguagePolish => 'Polski';
+
+  @override
+  String get settingsLanguageEnglish => 'Angielski';
 }

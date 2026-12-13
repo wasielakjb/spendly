@@ -1,5 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:spendly/app/cubits/locale_cubit.dart';
@@ -42,7 +44,11 @@ class App extends StatelessWidget {
             themeMode: themeMode,
             locale: locale,
             supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              ...GlobalMaterialLocalizations.delegates,
+              GlobalWidgetsLocalizations.delegate,
+            ],
             routerConfig: _router.config(
               navigatorObservers: () => [AutoRouteObserver()],
               reevaluateListenable: ReevaluateListenable.stream(

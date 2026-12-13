@@ -37,5 +37,28 @@
     "responseDialogActionRedirectToAnotherScreen": "Continue",
     "responseDialogActionPopToPreviousScreen": "Back",
     "responseDialogActionBackToCurrentScreen": "Cancel",
-    "responseDialogActionTryAgain": "Try again"
+    "responseDialogActionTryAgain": "Try again",
+
+    "settingsTitle": "Settings",
+    "settingsAccount": "Account",
+    "settingsPersonalInformation": "Personal Information",
+    "settingsChangePassword": "Change Password",
+    "settingsBiometricLogin": "Biometric Login",
+    "settingsFinances": "Finances",
+    "settingsDefaultCurrency": "Default Currency",
+    "settingsTransactionCategories": "Transaction Categories",
+    "settingsSavingsGoals": "Savings Goals",
+    "settingsAppSettings": "App Settings",
+    "settingsLanguage": "Language",
+    "settingsAppearance": "Appearance",
+    "settingsLogOut": "Log Out",
+
+    "settingsThemeSheetHeader": "Change theme",
+    "settingsThemeSystem": "System",
+    "settingsthemeLight": "Light",
+    "settingsthemeDark": "Dark",
+
+    "settingsLanguageSheetHeader": "Change language",
+    "settingsLanguagePolish": "Polish",
+    "settingsLanguageEnglish": "English"
 }

@@ -125,4 +125,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get responseDialogActionTryAgain => 'Try again';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsAccount => 'Account';
+
+  @override
+  String get settingsPersonalInformation => 'Personal Information';
+
+  @override
+  String get settingsChangePassword => 'Change Password';
+
+  @override
+  String get settingsBiometricLogin => 'Biometric Login';
+
+  @override
+  String get settingsFinances => 'Finances';
+
+  @override
+  String get settingsDefaultCurrency => 'Default Currency';
+
+  @override
+  String get settingsTransactionCategories => 'Transaction Categories';
+
+  @override
+  String get settingsSavingsGoals => 'Savings Goals';
+
+  @override
+  String get settingsAppSettings => 'App Settings';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsLogOut => 'Log Out';
+
+  @override
+  String get settingsThemeSheetHeader => 'Change theme';
+
+  @override
+  String get settingsThemeSystem => 'System';
+
+  @override
+  String get settingsthemeLight => 'Light';
+
+  @override
+  String get settingsthemeDark => 'Dark';
+
+  @override
+  String get settingsLanguageSheetHeader => 'Change language';
+
+  @override
+  String get settingsLanguagePolish => 'Polish';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
 }

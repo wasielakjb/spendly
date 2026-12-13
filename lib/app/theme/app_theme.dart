@@ -61,6 +61,10 @@ abstract final class AppTheme {
       prefixIconColor: lightColorScheme.outlineVariant,
       suffixIconColor: lightColorScheme.outlineVariant,
     ),
+    listTileTheme: ListTileThemeData(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+      titleTextStyle: lightTextTheme.bodyLarge,
+    ),
     extensions: [CustomColors.light],
   );
 

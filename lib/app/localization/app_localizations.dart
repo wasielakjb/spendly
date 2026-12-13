@@ -325,6 +325,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get responseDialogActionTryAgain;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsAccount;
+
+  /// No description provided for @settingsPersonalInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Information'**
+  String get settingsPersonalInformation;
+
+  /// No description provided for @settingsChangePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Password'**
+  String get settingsChangePassword;
+
+  /// No description provided for @settingsBiometricLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric Login'**
+  String get settingsBiometricLogin;
+
+  /// No description provided for @settingsFinances.
+  ///
+  /// In en, this message translates to:
+  /// **'Finances'**
+  String get settingsFinances;
+
+  /// No description provided for @settingsDefaultCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Default Currency'**
+  String get settingsDefaultCurrency;
+
+  /// No description provided for @settingsTransactionCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction Categories'**
+  String get settingsTransactionCategories;
+
+  /// No description provided for @settingsSavingsGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings Goals'**
+  String get settingsSavingsGoals;
+
+  /// No description provided for @settingsAppSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'App Settings'**
+  String get settingsAppSettings;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsLogOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out'**
+  String get settingsLogOut;
+
+  /// No description provided for @settingsThemeSheetHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Change theme'**
+  String get settingsThemeSheetHeader;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsthemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsthemeLight;
+
+  /// No description provided for @settingsthemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsthemeDark;
+
+  /// No description provided for @settingsLanguageSheetHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Change language'**
+  String get settingsLanguageSheetHeader;
+
+  /// No description provided for @settingsLanguagePolish.
+  ///
+  /// In en, this message translates to:
+  /// **'Polish'**
+  String get settingsLanguagePolish;
+
+  /// No description provided for @settingsLanguageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get settingsLanguageEnglish;
 }
 
 class _AppLocalizationsDelegate

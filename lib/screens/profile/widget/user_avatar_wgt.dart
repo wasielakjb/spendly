@@ -15,26 +15,28 @@ class UserAvatarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Material(
-          elevation: 4,
-          shadowColor: context.primary.withValues(alpha: 0.2),
-          borderRadius: BorderRadius.circular(99),
-          child: Container(
-            width: 100,
-            height: 100,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(width: 3, color: context.surface),
-              color: context.primary,
+        Container(
+          width: 100,
+          height: 100,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(width: 3, color: context.surface),
+            color: context.primary,
+            boxShadow: [
+              BoxShadow(
+              color: context.surfaceContainerHigh,
+              blurRadius: 16,
+              spreadRadius: 1,
             ),
-            child: Text(
-              user.username.substring(0, 1),
-              style: context.titleLarge.copyWith(
-                color: context.surface,
-                fontSize: 42,
-                fontWeight: FontWeight.normal,
-              ),
+            ]
+          ),
+          child: Text(
+            user.username.substring(0, 1),
+            style: context.titleLarge.copyWith(
+              color: context.surface,
+              fontSize: 42,
+              fontWeight: FontWeight.normal,
             ),
           ),
         ),
