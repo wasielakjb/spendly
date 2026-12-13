@@ -10,14 +10,14 @@ import 'package:spendly/di.dart';
 import 'package:spendly/extensions/l10n_extension.dart';
 import 'package:spendly/extensions/text_style_getters_extension.dart';
 import 'package:spendly/features/auth/domain/repository/auth_repository.dart';
-import 'package:spendly/screens/profile/widget/language_bottom_sheet.dart';
-import 'package:spendly/screens/profile/widget/settings_list_section/model/settings_button.dart';
-import 'package:spendly/screens/profile/widget/settings_list_section/settings_list_section.dart';
-import 'package:spendly/screens/profile/widget/theme_bottom_sheet.dart';
+import 'package:spendly/screens/settings/widget/language_bottom_sheet.dart';
+import 'package:spendly/screens/settings/widget/settings_list_section/model/settings_button.dart';
+import 'package:spendly/screens/settings/widget/settings_list_section/settings_list_section.dart';
+import 'package:spendly/screens/settings/widget/theme_bottom_sheet.dart';
 
 @RoutePage()
-class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
 
   @override
   Widget build(BuildContext context) {

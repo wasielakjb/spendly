@@ -3,7 +3,7 @@ import 'package:injectable/injectable.dart';
 import 'package:spendly/di.dart';
 import 'package:spendly/screens/auth/routing/auth_routes.dart';
 import 'package:spendly/screens/dashboard/routing/dashboard_routes.dart';
-import 'package:spendly/screens/profile/routing/profile_routes.dart';
+import 'package:spendly/screens/settings/routing/settings_routes.dart';
 import 'package:spendly/screens/statistics/routing/statistics_routes.dart';
 import 'package:spendly/screens/wallet/routing/wallet_routes.dart';
 
@@ -19,6 +19,6 @@ class AppRouter extends RootStackRouter {
     ...inject<DashboardRoutes>().routes,
     ...inject<StatisticsRoutes>().routes,
     ...inject<WalletRoutes>().routes,
-    ...inject<ProfileRoutes>().routes,
+    ...inject<SettingsRoutes>().routes,
   ];
 }

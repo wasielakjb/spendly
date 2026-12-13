@@ -45,9 +45,9 @@ class AppNavigationBar extends StatelessWidget {
               selectedIcon: ReiconFilledIcons.walletMoney,
             ),
             _NavigationBarItem(
-              routeInfo: ProfileRoute(),
-              icon: ReiconIcons.user4,
-              selectedIcon: ReiconFilledIcons.user4,
+              routeInfo: SettingsRoute(),
+              icon: ReiconIcons.setting2,
+              selectedIcon: ReiconFilledIcons.setting2,
             ),
           ],
         ),

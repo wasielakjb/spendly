@@ -4,15 +4,15 @@ import 'package:spendly/app/guards/auth_guard.dart';
 import 'package:spendly/app/router/app_router.gr.dart';
 
 @singleton
-class ProfileRoutes {
-  const ProfileRoutes(this.authGuard);
+class SettingsRoutes {
+  const SettingsRoutes(this.authGuard);
 
   final AuthGuard authGuard;
 
   List<AutoRoute> get routes => [
     CustomRoute<void>(
-      path: '/profile',
-      page: ProfileRoute.page,
+      path: '/settings',
+      page: SettingsRoute.page,
       guards: [authGuard],
       transitionsBuilder: TransitionsBuilders.noTransition,
     ),

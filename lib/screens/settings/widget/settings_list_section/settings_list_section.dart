@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:spendly/extensions/color_scheme_getters_extension.dart';
 import 'package:spendly/extensions/kotlin_extensions.dart';
 import 'package:spendly/extensions/text_style_getters_extension.dart';
-import 'package:spendly/screens/profile/widget/settings_list_section/model/settings_button.dart';
+import 'package:spendly/screens/settings/widget/settings_list_section/model/settings_button.dart';
 
 class SettingsListSection extends StatelessWidget {
   const SettingsListSection({

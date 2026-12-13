@@ -132,7 +132,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsTitle => 'Ustawienia';
 
   @override
-  String get settingsAccount => 'Account';
+  String get settingsAccount => 'Konto';
 
   @override
   String get settingsPersonalInformation => 'Dane osobowe';
