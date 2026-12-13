@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:spendly/core/json.dart';
+import 'package:spendly/utils/currency_util.dart';
 
 part 'auth_user_request.g.dart';
 
@@ -21,7 +22,7 @@ class AuthUserRequest {
       username: user.displayName!,
       email: user.email!,
       phone: user.phoneNumber,
-      currency: 'EUR',
+      currency: getDeviceCurrency.code,
       emailVerified: user.emailVerified,
       createdAt: DateTime.now(),
       updatedAt: null,

@@ -613,6 +613,30 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.15.2"
+  l10n_countries:
+    dependency: transitive
+    description:
+      name: l10n_countries
+      sha256: e015d4164005ef329ed5ed7589e4ec5977171168c02a41c93ac6a127d9d93ebd
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.3.0"
+  l10n_currencies:
+    dependency: transitive
+    description:
+      name: l10n_currencies
+      sha256: "7fa097b03f9d1f89f4d0e1f69fcf4bd50cf9fd38b5e6ae34db26a3a960c2091f"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.3.0"
+  l10n_languages:
+    dependency: transitive
+    description:
+      name: l10n_languages
+      sha256: "2b73c99b7ebf3225e855eb04fbefc2295c686ad00942d8355978c66fbf4d276e"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.3.0"
   leak_tracker:
     dependency: transitive
     description:
@@ -885,6 +909,30 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.28.0"
+  sealed_countries:
+    dependency: "direct main"
+    description:
+      name: sealed_countries
+      sha256: "51a9bd8bbff2c4c538672a851b1ff51c7a9c99f55980edcac1f749fed9fb121a"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.5.0"
+  sealed_currencies:
+    dependency: "direct main"
+    description:
+      name: sealed_currencies
+      sha256: "554b7b27fbd1091ec4d4a45747340cfe5a9f531d58a61c7bf29e449905448026"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.5.0"
+  sealed_languages:
+    dependency: transitive
+    description:
+      name: sealed_languages
+      sha256: "1b5fddde8b47080e5c038996dcaf211b31587c408583a121f73649b691b0971c"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.4.2"
   shelf:
     dependency: transitive
     description:

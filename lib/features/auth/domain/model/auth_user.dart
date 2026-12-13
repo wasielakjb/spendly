@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:sealed_currencies/sealed_currencies.dart';
 
 @immutable
 class AuthUser extends Equatable {
@@ -18,7 +19,7 @@ class AuthUser extends Equatable {
   final String username;
   final String email;
   final String? phone;
-  final String currency;
+  final FiatCurrency currency;
   final bool emailVerified;
   final DateTime createdAt;
   final DateTime? updatedAt;

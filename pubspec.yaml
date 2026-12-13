@@ -34,6 +34,8 @@ dependencies:
   rxdart: ^0.28.0
   provider: ^6.1.6
   collection: ^1.19.1
+  sealed_currencies: ^3.5.0
+  sealed_countries: ^3.5.0
 
 dev_dependencies:
   auto_route_generator: ^10.6.0
