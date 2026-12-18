@@ -42,7 +42,7 @@ class SettingsPage extends StatelessWidget {
                     ),
                   ),
                 ),
-                const FormSliverGap(32),
+                const FormSliverGap(48),
                 SettingsButtonGroup(
                   title: l10n.settingsAccount,
                   buttons: [
@@ -64,7 +64,7 @@ class SettingsPage extends StatelessWidget {
                     ),
                   ],
                 ),
-                const FormSliverGap(24),
+                const FormSliverGap(28),
                 SettingsButtonGroup(
                   title: l10n.settingsFinances,
                   buttons: [
@@ -86,7 +86,7 @@ class SettingsPage extends StatelessWidget {
                     ),
                   ],
                 ),
-                const FormSliverGap(24),
+                const FormSliverGap(28),
                 SettingsButtonGroup(
                   title: l10n.settingsFinances,
                   buttons: [
@@ -108,7 +108,7 @@ class SettingsPage extends StatelessWidget {
                     ),
                   ],
                 ),
-                const FormSliverGap(24),
+                const FormSliverGap(28),
                 SliverSafeArea(
                   top: false,
                   sliver: SettingsButtonGroup(
