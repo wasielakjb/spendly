@@ -4,6 +4,7 @@ import 'package:spendly/features/user/domain/model/user_resource.dart';
 
 extension NetworkUserToEntityMapper on NetworkUser {
   UserResource asEntity() => UserResource(
+    id: id,
     username: username,
     email: email,
     phone: phone,

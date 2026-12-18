@@ -88,6 +88,10 @@ abstract final class AppTheme {
         textStyle: darkTextTheme.titleMedium,
       ),
     ),
+    listTileTheme: ListTileThemeData(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+      titleTextStyle: darkTextTheme.bodyLarge,
+    ),
     extensions: [CustomColors.dark],
   );
 }

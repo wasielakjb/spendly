@@ -6,7 +6,7 @@ import 'package:reactive_forms/reactive_forms.dart';
 import 'package:spendly/extensions/reactive_form_extension.dart';
 import 'package:spendly/features/auth/domain/model/login_credentials.dart';
 import 'package:spendly/features/auth/domain/repository/auth_repository.dart';
-import 'package:spendly/features/auth/domain/request/auth_user_request.dart';
+import 'package:spendly/features/user/domain/request/user_request.dart';
 import 'package:spendly/screens/auth/screens/register/form_builders/register_fg_factory.dart';
 import 'package:spendly/screens/auth/screens/register/form_builders/register_form_keys.dart';
 import 'package:spendly/utils/currency_util.dart';
@@ -36,14 +36,11 @@ class RegisterFormCubit extends Cubit<RegisterFormState> {
     return LoginCredentials(
       email: formGroup.controlVal<String>(_K.email)!,
       password: formGroup.controlVal<String>(_K.password)!,
-      authUserRequest: AuthUserRequest(
+      userRequest: UserRequest(
         username: formGroup.controlVal<String>(_K.username)!,
         email: formGroup.controlVal<String>(_K.email)!,
         phone: null,
         currency: getDeviceCurrency.code,
-        emailVerified: false,
-        createdAt: DateTime.now(),
-        updatedAt: null,
       ),
     );
   }

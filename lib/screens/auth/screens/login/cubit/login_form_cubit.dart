@@ -33,7 +33,7 @@ class LoginFormCubit extends Cubit<LoginFormState> {
     return LoginCredentials(
       email: formGroup.controlVal<String>(_K.email)!,
       password: formGroup.controlVal<String>(_K.password)!,
-      authUserRequest: null,
+      userRequest: null,
     );
   }
 

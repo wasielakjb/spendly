@@ -9,4 +9,6 @@ abstract interface class UserRepository {
   Future<void> update(String id, UserRequest request);
 
   Future<void> delete(String id);
+
+  Stream<UserResource?> watch(String id);
 }

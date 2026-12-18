@@ -3,11 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
 import 'package:spendly/app/cubits/locale_cubit.dart';
 import 'package:spendly/app/cubits/theme_cubit.dart';
 import 'package:spendly/app/localization/app_localizations.dart';
-import 'package:spendly/app/notifiers/auth_user_notifier.dart';
 import 'package:spendly/app/router/app_router.dart';
 import 'package:spendly/app/theme/app_theme.dart';
 import 'package:spendly/di.dart';
@@ -30,10 +28,6 @@ class App extends StatelessWidget {
           create: (_) => inject<LocaleCubit>(),
           lazy: false,
         ),
-        ChangeNotifierProvider(
-          create: (_) => AuthUserNotifier(repository: inject()),
-          lazy: false,
-        ),
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (context, themeMode) => BlocBuilder<LocaleCubit, Locale>(
@@ -52,7 +46,7 @@ class App extends StatelessWidget {
             routerConfig: _router.config(
               navigatorObservers: () => [AutoRouteObserver()],
               reevaluateListenable: ReevaluateListenable.stream(
-                inject<AuthRepository>().userStream,
+                inject<AuthRepository>().stream,
               ),
             ),
           ),

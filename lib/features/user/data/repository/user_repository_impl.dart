@@ -32,4 +32,9 @@ class UserRepositoryImpl implements UserRepository {
   Future<void> delete(String id) {
     return remoteDS.delete(id);
   }
+
+  @override
+  Stream<UserResource?> watch(String id) {
+    return remoteDS.watch(id).map((res) => res?.asEntity());
+  }
 }
