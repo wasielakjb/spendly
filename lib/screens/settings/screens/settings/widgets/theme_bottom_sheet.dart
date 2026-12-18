@@ -23,7 +23,7 @@ class ThemeBottomSheet extends StatelessWidget {
     return SafeArea(
       child: ListView.separated(
         shrinkWrap: true,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
         itemCount: ThemeMode.values.length,
         itemBuilder: (context, index) {
           final theme = ThemeMode.values[index];

@@ -26,7 +26,7 @@ class LanguageBottomSheet extends StatelessWidget {
     return SafeArea(
       child: ListView.separated(
         shrinkWrap: true,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
         itemCount: _locales.length,
         itemBuilder: (context, index) {
           final locale = _locales[index];
