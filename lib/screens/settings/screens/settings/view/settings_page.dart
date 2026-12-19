@@ -47,7 +47,7 @@ class SettingsPage extends StatelessWidget {
                   title: l10n.settingsAccount,
                   buttons: [
                     RouteSettingsButton(
-                      route: const SettingsAccountRoute(),
+                      route: SettingsAccountRoute(resource: state.user),
                       title: l10n.settingsPersonalInformation,
                       icon: ReiconIcons.user4,
                     ),
