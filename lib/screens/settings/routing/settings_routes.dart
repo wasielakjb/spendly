@@ -26,10 +26,6 @@ class SettingsRoutes {
           page: SettingsAccountRoute.page,
         ),
         AutoRoute(
-          path: 'change-password',
-          page: SettingsChangePasswordRoute.page,
-        ),
-        AutoRoute(
           path: 'currency',
           page: SettingsCurrencyRoute.page,
         ),

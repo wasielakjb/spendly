@@ -50,6 +50,7 @@ const ColorScheme lightColorScheme = ColorScheme(
   onInverseSurface: Color(0xFFF1F1F1),
   inversePrimary: Color(0xFFAEDFFF),
   surfaceTint: Color(0xFF1565C0),
+  background: Color(0xFFEAF2FC),
 );
 
 /// Dark [ColorScheme] made with FlexColorScheme v9.0.0.
@@ -102,4 +103,5 @@ const ColorScheme darkColorScheme = ColorScheme(
   onInverseSurface: Color(0xFF2A2A2A),
   inversePrimary: Color(0xFF445B6B),
   surfaceTint: Color(0xFF90CAF9),
+  background: Color(0xFF101B2A),
 );

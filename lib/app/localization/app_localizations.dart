@@ -356,41 +356,11 @@ abstract class AppLocalizations {
   /// **'Biometric Login'**
   String get settingsBiometricLogin;
 
-  /// No description provided for @settingsFinances.
+  /// No description provided for @settingsPreferences.
   ///
   /// In en, this message translates to:
-  /// **'Finances'**
-  String get settingsFinances;
-
-  /// No description provided for @settingsDefaultCurrency.
-  ///
-  /// In en, this message translates to:
-  /// **'Default Currency'**
-  String get settingsDefaultCurrency;
-
-  /// No description provided for @settingsTransactionCategories.
-  ///
-  /// In en, this message translates to:
-  /// **'Transaction Categories'**
-  String get settingsTransactionCategories;
-
-  /// No description provided for @settingsSavingsGoals.
-  ///
-  /// In en, this message translates to:
-  /// **'Savings Goals'**
-  String get settingsSavingsGoals;
-
-  /// No description provided for @settingsAppSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'App Settings'**
-  String get settingsAppSettings;
-
-  /// No description provided for @settingsLanguage.
-  ///
-  /// In en, this message translates to:
-  /// **'Language'**
-  String get settingsLanguage;
+  /// **'Preferences'**
+  String get settingsPreferences;
 
   /// No description provided for @settingsAppearance.
   ///
@@ -398,11 +368,59 @@ abstract class AppLocalizations {
   /// **'Appearance'**
   String get settingsAppearance;
 
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get settingsCurrency;
+
+  /// No description provided for @settingsTransactionCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction Categories'**
+  String get settingsTransactionCategories;
+
+  /// No description provided for @settingsSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get settingsSupport;
+
+  /// No description provided for @settingsHelpCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Help Center'**
+  String get settingsHelpCenter;
+
+  /// No description provided for @settingsContactSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Support'**
+  String get settingsContactSupport;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
   /// No description provided for @settingsLogOut.
   ///
   /// In en, this message translates to:
   /// **'Log Out'**
   String get settingsLogOut;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get settingsVersion;
 
   /// No description provided for @settingsThemeSheetHeader.
   ///

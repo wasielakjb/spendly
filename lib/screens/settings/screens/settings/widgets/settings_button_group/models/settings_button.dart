@@ -38,7 +38,7 @@ class RegularSettingsButton implements SettingsButton {
       customTrailing ??
       value.let(
         (e) => Row(
-          spacing: 4,
+          spacing: 8,
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(e),
@@ -75,7 +75,7 @@ class RouteSettingsButton implements SettingsButton {
   Widget get trailing =>
       customTrailing ??
       Row(
-        spacing: 4,
+        spacing: 8,
         mainAxisSize: MainAxisSize.min,
         children: [
           if (value != null) Text(value!),

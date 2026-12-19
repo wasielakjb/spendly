@@ -143,28 +143,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsBiometricLogin => 'Biometric Login';
 
   @override
-  String get settingsFinances => 'Finances';
-
-  @override
-  String get settingsDefaultCurrency => 'Default Currency';
-
-  @override
-  String get settingsTransactionCategories => 'Transaction Categories';
-
-  @override
-  String get settingsSavingsGoals => 'Savings Goals';
-
-  @override
-  String get settingsAppSettings => 'App Settings';
-
-  @override
-  String get settingsLanguage => 'Language';
+  String get settingsPreferences => 'Preferences';
 
   @override
   String get settingsAppearance => 'Appearance';
 
   @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsCurrency => 'Currency';
+
+  @override
+  String get settingsTransactionCategories => 'Transaction Categories';
+
+  @override
+  String get settingsSupport => 'Support';
+
+  @override
+  String get settingsHelpCenter => 'Help Center';
+
+  @override
+  String get settingsContactSupport => 'Contact Support';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
   String get settingsLogOut => 'Log Out';
+
+  @override
+  String get settingsVersion => 'Version';
 
   @override
   String get settingsThemeSheetHeader => 'Change theme';

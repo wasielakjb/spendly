@@ -17,40 +17,55 @@ class SettingsButtonGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(buttons.isNotEmpty, 'Any buttons must be provided');
-    return SliverToBoxAdapter(
-      child: Column(
-        spacing: 16,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (title != null) Text(title!, style: context.titleMedium),
-          Material(
-            borderRadius: BorderRadius.circular(20),
-            color: context.surfaceContainer,
-            clipBehavior: Clip.hardEdge,
-            child: ListView.separated(
-              shrinkWrap: true,
-              padding: EdgeInsets.zero,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: buttons.length,
-              itemBuilder: (context, index) {
-                final item = buttons[index];
-                return ListTile(
-                  onTap: item.onTap.call(context),
-                  title: Text(item.title),
-                  leading: item.leading,
-                  trailing: item.trailing.let(
-                    (trailing) => DefaultTextStyle(
-                      style: context.labelLarge,
+    return Column(
+      spacing: 16,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (title != null) Text(title!, style: context.titleSmall),
+        Material(
+          borderRadius: BorderRadius.circular(20),
+          clipBehavior: Clip.hardEdge,
+          child: ListView.builder(
+            shrinkWrap: true,
+            padding: EdgeInsets.zero,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: buttons.length,
+            itemBuilder: (context, index) {
+              final item = buttons[index];
+              return ListTile(
+                onTap: item.onTap.call(context),
+                title: Text(item.title),
+                leading: Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: context.primaryContainer.withValues(alpha: 0.6),
+                  ),
+                  child: IconTheme(
+                    data: IconThemeData(
+                      color: context.primary,
+                      size: 18,
+                    ),
+                    child: item.leading,
+                  ),
+                ),
+                trailing: item.trailing.let(
+                  (trailing) => DefaultTextStyle(
+                    style: context.labelLarge.copyWith(color: context.outline),
+                    child: IconTheme(
+                      data: IconThemeData(
+                        color: context.outline,
+                        size: 20,
+                      ),
                       child: trailing,
                     ),
                   ),
-                );
-              },
-              separatorBuilder: (_, _) => const Divider(height: 0),
-            ),
+                ),
+              );
+            },
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

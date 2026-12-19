@@ -145,28 +145,37 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsBiometricLogin => 'Logowanie biometryczne';
 
   @override
-  String get settingsFinances => 'Finanse';
-
-  @override
-  String get settingsDefaultCurrency => 'Domyślna waluta';
-
-  @override
-  String get settingsTransactionCategories => 'Kategorie transakcji';
-
-  @override
-  String get settingsSavingsGoals => 'Cele oszczędnościowe';
-
-  @override
-  String get settingsAppSettings => 'Ustawienia aplikacji';
-
-  @override
-  String get settingsLanguage => 'Język';
+  String get settingsPreferences => 'Preferencje';
 
   @override
   String get settingsAppearance => 'Wygląd';
 
   @override
+  String get settingsLanguage => 'Język';
+
+  @override
+  String get settingsCurrency => 'Waluta';
+
+  @override
+  String get settingsTransactionCategories => 'Kategorie transakcji';
+
+  @override
+  String get settingsSupport => 'Pomoc';
+
+  @override
+  String get settingsHelpCenter => 'Centrum pomocy';
+
+  @override
+  String get settingsContactSupport => 'Pomoc techniczna';
+
+  @override
+  String get settingsAbout => 'O aplikacji';
+
+  @override
   String get settingsLogOut => 'Wyloguj się';
+
+  @override
+  String get settingsVersion => 'Wersja';
 
   @override
   String get settingsThemeSheetHeader => 'Zmień motyw';

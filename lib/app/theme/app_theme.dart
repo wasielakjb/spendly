@@ -9,6 +9,10 @@ abstract final class AppTheme {
     typography: Typography.material2021(),
     colorScheme: lightColorScheme,
     textTheme: lightTextTheme,
+    scaffoldBackgroundColor: lightColorScheme.background,
+    appBarTheme: AppBarTheme(
+      backgroundColor: lightColorScheme.background,
+    ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         padding: const EdgeInsets.all(18),
@@ -63,7 +67,7 @@ abstract final class AppTheme {
     ),
     listTileTheme: ListTileThemeData(
       contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-      titleTextStyle: lightTextTheme.bodyLarge,
+      titleTextStyle: lightTextTheme.titleMedium,
     ),
     extensions: [CustomColors.light],
   );
@@ -73,6 +77,10 @@ abstract final class AppTheme {
     typography: Typography.material2021(),
     colorScheme: darkColorScheme,
     textTheme: darkTextTheme,
+    scaffoldBackgroundColor: darkColorScheme.background,
+    appBarTheme: AppBarTheme(
+      backgroundColor: darkColorScheme.background,
+    ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         padding: const EdgeInsets.all(18),
@@ -90,7 +98,7 @@ abstract final class AppTheme {
     ),
     listTileTheme: ListTileThemeData(
       contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-      titleTextStyle: darkTextTheme.bodyLarge,
+      titleTextStyle: darkTextTheme.titleMedium,
     ),
     extensions: [CustomColors.dark],
   );

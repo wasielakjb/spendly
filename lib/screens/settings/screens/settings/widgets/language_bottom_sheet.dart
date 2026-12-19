@@ -5,6 +5,7 @@ import 'package:reicons/reicons.dart';
 import 'package:spendly/app/cubits/locale_cubit.dart';
 import 'package:spendly/extensions/color_scheme_getters_extension.dart';
 import 'package:spendly/extensions/l10n_extension.dart';
+import 'package:spendly/extensions/locale_extension.dart';
 
 class LanguageBottomSheet extends StatelessWidget {
   const LanguageBottomSheet._();
@@ -20,7 +21,6 @@ class LanguageBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final cubit = context.watch<LocaleCubit>();
 
     return SafeArea(
@@ -42,11 +42,7 @@ class LanguageBottomSheet extends StatelessWidget {
                 cubit.update(locale);
                 await context.maybePop();
               },
-              title: Text(switch (locale.languageCode) {
-                'pl' => l10n.settingsLanguagePolish,
-                'en' => l10n.settingsLanguageEnglish,
-                _ => throw UnimplementedError(),
-              }),
+              title: Text(locale.label(context.l10n)),
               leading: const Icon(ReiconIcons.language),
               trailing: Icon(
                 selected ? ReiconIcons.checkCircle : null,

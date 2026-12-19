@@ -5,6 +5,7 @@ import 'package:reicons/reicons.dart';
 import 'package:spendly/app/cubits/theme_cubit.dart';
 import 'package:spendly/extensions/color_scheme_getters_extension.dart';
 import 'package:spendly/extensions/l10n_extension.dart';
+import 'package:spendly/extensions/theme_mode_extension.dart';
 
 class ThemeBottomSheet extends StatelessWidget {
   const ThemeBottomSheet._();
@@ -40,11 +41,7 @@ class ThemeBottomSheet extends StatelessWidget {
                 await context.maybePop();
               },
               selected: selected,
-              title: Text(switch (theme) {
-                ThemeMode.system => context.l10n.settingsThemeSystem,
-                ThemeMode.light => context.l10n.settingsthemeLight,
-                ThemeMode.dark => context.l10n.settingsthemeDark,
-              }),
+              title: Text(theme.label(context.l10n)),
               leading: Icon(switch (theme) {
                 ThemeMode.system => ReiconIcons.desktop,
                 ThemeMode.light => ReiconIcons.sun,
