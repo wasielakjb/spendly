@@ -3,15 +3,15 @@ import 'package:equatable/equatable.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:spendly/features/user/domain/model/user_resource.dart';
 import 'package:spendly/features/user/domain/repository/user_repository.dart';
-import 'package:spendly/screens/settings/screens/settings_account/form_builders/account_fg_factory.dart';
+import 'package:spendly/screens/settings/screens/settings_user/form_builders/user_fg_factory.dart';
 
-part 'account_form_state.dart';
+part 'user_form_state.dart';
 
-class AccountFormCubit extends Cubit<AccountFormState> {
-  AccountFormCubit({
+class UserFormCubit extends Cubit<UserFormState> {
+  UserFormCubit({
     required this.repository,
     UserResource? resource,
-  }) : super(AccountFormState.initial(resource)) {
+  }) : super(UserFormState.initial(resource)) {
     init();
   }
 
@@ -21,8 +21,13 @@ class AccountFormCubit extends Cubit<AccountFormState> {
   FormGroup get formGroup => _formGroup ?? FormGroup({});
 
   void init() {
-    _formGroup = AccountFormGroupFactory.create(state.resource);
+    _formGroup = UserFormGroupFactory.create(state.resource);
     assert(_formGroup != null, 'Form has not been initialized!');
     emit(state.copyWith(initialized: true));
+  }
+
+  Future<void> submit() async {
+    formGroup.markAllAsTouched();
+    if (formGroup.invalid) return;
   }
 }

@@ -22,8 +22,8 @@ class SettingsRoutes {
           initial: true,
         ),
         AutoRoute(
-          path: 'account',
-          page: SettingsAccountRoute.page,
+          path: 'profile',
+          page: SettingsUserRoute.page,
         ),
         AutoRoute(
           path: 'currency',

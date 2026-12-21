@@ -19,6 +19,7 @@ import 'package:spendly/screens/settings/screens/settings/widgets/settings_butto
 import 'package:spendly/screens/settings/screens/settings/widgets/settings_button_group/settings_button_group.dart';
 import 'package:spendly/screens/settings/screens/settings/widgets/theme_bottom_sheet.dart';
 import 'package:spendly/templates/form/layout/form_sliver_gap.dart';
+import 'package:spendly/variables.dart';
 
 @RoutePage()
 class SettingsPage extends StatelessWidget {
@@ -33,125 +34,124 @@ class SettingsPage extends StatelessWidget {
       body: BlocBuilder<SettingsCubit, SettingsState>(
         builder: (context, state) => Skeletonizer(
           enabled: state.pending,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: CustomScrollView(
-              slivers: [
-                SliverAppBar(
-                  title: Text(l10n.settingsTitle),
-                  titleTextStyle: context.headlineSmall,
-                  centerTitle: false,
+          child: CustomScrollView(
+            slivers: [
+              SliverAppBar(
+                title: Text(l10n.settingsTitle),
+                titleTextStyle: context.headlineSmall,
+                centerTitle: false,
+              ),
+              const FormSliverGap(),
+              SliverToBoxAdapter(
+                child: AuthUserInfoWidget(
+                  padding: pHorizontal,
+                  editRoute: SettingsUserRoute(resource: state.user),
+                  user: state.user ?? SpendlyMocks.userResource,
                 ),
-                const FormSliverGap(),
-                SliverToBoxAdapter(
-                  child: AuthUserInfoWidget(
-                    user: state.user ?? SpendlyMocks.userResource,
-                  ),
+              ),
+              const FormSliverGap(32),
+              SliverToBoxAdapter(
+                child: SettingsButtonGroup(
+                  title: l10n.settingsAccount,
+                  buttons: [
+                    // RouteSettingsButton(
+                    //   route: SettingsAccountRoute(resource: state.user),
+                    //   title: l10n.settingsPersonalInformation,
+                    //   icon: ReiconIcons.user4,
+                    // ),
+                    SwitchSettingsButton(
+                      title: l10n.settingsBiometricLogin,
+                      icon: ReiconIcons.fingerprint,
+                      onChanged: (value) {},
+                      value: true,
+                    ),
+                    RegularSettingsButton(
+                      title: l10n.settingsChangePassword,
+                      icon: ReiconIcons.lock,
+                    ),
+                  ],
                 ),
-                const FormSliverGap(32),
-                SliverToBoxAdapter(
-                  child: SettingsButtonGroup(
-                    title: l10n.settingsAccount,
-                    buttons: [
-                      RouteSettingsButton(
-                        route: SettingsAccountRoute(resource: state.user),
-                        title: l10n.settingsPersonalInformation,
-                        icon: ReiconIcons.user4,
+              ),
+              const FormSliverGap(32),
+              SliverToBoxAdapter(
+                child: SettingsButtonGroup(
+                  title: l10n.settingsPreferences,
+                  buttons: [
+                    RegularSettingsButton(
+                      onPressed: () => ThemeBottomSheet.show(context),
+                      title: context.l10n.settingsAppearance,
+                      icon: ReiconIcons.moon,
+                      value: context.select<ThemeCubit, String>(
+                        (cubit) => cubit.state.label(l10n),
                       ),
-                      SwitchSettingsButton(
-                        title: l10n.settingsBiometricLogin,
-                        icon: ReiconIcons.fingerprint,
-                        onChanged: (value) {},
-                        value: true,
+                    ),
+                    RegularSettingsButton(
+                      onPressed: () => LanguageBottomSheet.show(context),
+                      title: context.l10n.settingsLanguage,
+                      icon: ReiconIcons.language,
+                      value: context.select<LocaleCubit, String>(
+                        (cubit) => cubit.state.label(l10n),
                       ),
-                      RegularSettingsButton(
-                        title: l10n.settingsChangePassword,
-                        icon: ReiconIcons.lock,
-                      ),
-                    ],
-                  ),
+                    ),
+                    RouteSettingsButton(
+                      route: const SettingsCurrencyRoute(),
+                      title: l10n.settingsCurrency,
+                      icon: ReiconIcons.dollar,
+                      value: state.user?.currency.code,
+                    ),
+                    RouteSettingsButton(
+                      route: const SettingsTransactionCategoriesRoute(),
+                      title: context.l10n.settingsTransactionCategories,
+                      icon: ReiconIcons.category,
+                    ),
+                  ],
                 ),
-                const FormSliverGap(32),
-                SliverToBoxAdapter(
-                  child: SettingsButtonGroup(
-                    title: l10n.settingsPreferences,
-                    buttons: [
-                      RegularSettingsButton(
-                        onPressed: () => ThemeBottomSheet.show(context),
-                        title: context.l10n.settingsAppearance,
-                        icon: ReiconIcons.moon,
-                        value: context.select<ThemeCubit, String>(
-                          (cubit) => cubit.state.label(l10n),
-                        ),
-                      ),
-                      RegularSettingsButton(
-                        onPressed: () => LanguageBottomSheet.show(context),
-                        title: context.l10n.settingsLanguage,
-                        icon: ReiconIcons.language,
-                        value: context.select<LocaleCubit, String>(
-                          (cubit) => cubit.state.label(l10n),
-                        ),
-                      ),
-                      RouteSettingsButton(
-                        route: const SettingsCurrencyRoute(),
-                        title: l10n.settingsCurrency,
-                        icon: ReiconIcons.dollar,
-                        value: state.user?.currency.code,
-                      ),
-                      RouteSettingsButton(
-                        route: const SettingsTransactionCategoriesRoute(),
-                        title: context.l10n.settingsTransactionCategories,
-                        icon: ReiconIcons.category,
-                      ),
-                    ],
-                  ),
+              ),
+              const FormSliverGap(32),
+              SliverToBoxAdapter(
+                child: SettingsButtonGroup(
+                  title: l10n.settingsSupport,
+                  buttons: [
+                    RegularSettingsButton(
+                      title: l10n.settingsHelpCenter,
+                      icon: ReiconIcons.helpCircle,
+                    ),
+                    RegularSettingsButton(
+                      title: l10n.settingsContactSupport,
+                      icon: ReiconIcons.message,
+                    ),
+                    RegularSettingsButton(
+                      title: l10n.settingsAbout,
+                      icon: ReiconIcons.infoCircle,
+                    ),
+                  ],
                 ),
-                const FormSliverGap(32),
-                SliverToBoxAdapter(
-                  child: SettingsButtonGroup(
-                    title: l10n.settingsSupport,
-                    buttons: [
-                      RegularSettingsButton(
-                        title: l10n.settingsHelpCenter,
-                        icon: ReiconIcons.helpCircle,
-                      ),
-                      RegularSettingsButton(
-                        title: l10n.settingsContactSupport,
-                        icon: ReiconIcons.message,
-                      ),
-                      RegularSettingsButton(
-                        title: l10n.settingsAbout,
-                        icon: ReiconIcons.infoCircle,
-                      ),
-                    ],
-                  ),
+              ),
+              const FormSliverGap(32),
+              SliverToBoxAdapter(
+                child: SettingsButtonGroup(
+                  buttons: [
+                    RegularSettingsButton(
+                      onPressed: cubit.logout,
+                      title: context.l10n.settingsLogOut,
+                      icon: ReiconIcons.logout4,
+                    ),
+                  ],
                 ),
-                const FormSliverGap(32),
-                SliverToBoxAdapter(
-                  child: SettingsButtonGroup(
-                    buttons: [
-                      RegularSettingsButton(
-                        onPressed: cubit.logout,
-                        title: context.l10n.settingsLogOut,
-                        icon: ReiconIcons.logout4,
-                      ),
-                    ],
-                  ),
-                ),
-                SliverSafeArea(
-                  sliver: SliverToBoxAdapter(
-                    child: Center(
-                      child: Text(
-                        l10n.settingsVersion, // 'Version 2.4.1',
-                        style: context.labelLarge.copyWith(
-                          color: context.outline,
-                        ),
+              ),
+              SliverSafeArea(
+                sliver: SliverToBoxAdapter(
+                  child: Center(
+                    child: Text(
+                      l10n.settingsVersion, // 'Version 2.4.1',
+                      style: context.labelLarge.copyWith(
+                        color: context.outline,
                       ),
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

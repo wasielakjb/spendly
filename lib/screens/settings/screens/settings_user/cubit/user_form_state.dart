@@ -1,14 +1,14 @@
-part of 'account_form_cubit.dart';
+part of 'user_form_cubit.dart';
 
-class AccountFormState extends Equatable {
-  const AccountFormState._({
+class UserFormState extends Equatable {
+  const UserFormState._({
     required this.initialized,
     required this.pending,
     required this.resource,
   });
 
-  factory AccountFormState.initial(UserResource? resource) {
-    return AccountFormState._(
+  factory UserFormState.initial(UserResource? resource) {
+    return UserFormState._(
       initialized: false,
       pending: false,
       resource: resource,
@@ -19,12 +19,12 @@ class AccountFormState extends Equatable {
   final bool pending;
   final UserResource? resource;
 
-  AccountFormState copyWith({
+  UserFormState copyWith({
     bool? initialized,
     bool? pending,
     UserResource? resource,
   }) {
-    return AccountFormState._(
+    return UserFormState._(
       initialized: initialized ?? this.initialized,
       pending: pending ?? this.pending,
       resource: resource ?? this.resource,

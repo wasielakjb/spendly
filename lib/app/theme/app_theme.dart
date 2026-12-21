@@ -9,10 +9,6 @@ abstract final class AppTheme {
     typography: Typography.material2021(),
     colorScheme: lightColorScheme,
     textTheme: lightTextTheme,
-    scaffoldBackgroundColor: lightColorScheme.background,
-    appBarTheme: AppBarTheme(
-      backgroundColor: lightColorScheme.background,
-    ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         padding: const EdgeInsets.all(18),
@@ -56,8 +52,6 @@ abstract final class AppTheme {
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(color: lightColorScheme.outlineVariant),
       ),
-      filled: true,
-      fillColor: lightColorScheme.surfaceContainer,
       hintStyle: lightTextTheme.bodyLarge?.copyWith(
         color: lightColorScheme.outline,
         overflow: TextOverflow.ellipsis,
@@ -77,10 +71,6 @@ abstract final class AppTheme {
     typography: Typography.material2021(),
     colorScheme: darkColorScheme,
     textTheme: darkTextTheme,
-    scaffoldBackgroundColor: darkColorScheme.background,
-    appBarTheme: AppBarTheme(
-      backgroundColor: darkColorScheme.background,
-    ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         padding: const EdgeInsets.all(18),
