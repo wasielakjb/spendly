@@ -10,6 +10,9 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get formRequiredErr => 'This field is required';
+
+  @override
   String get authTitle => 'See All Your Money in One Place';
 
   @override

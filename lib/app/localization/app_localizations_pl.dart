@@ -10,6 +10,9 @@ class AppLocalizationsPl extends AppLocalizations {
   AppLocalizationsPl([String locale = 'pl']) : super(locale);
 
   @override
+  String get formRequiredErr => 'To pole jest wymagane';
+
+  @override
   String get authTitle => 'Zobacz wszystkie swoje finanse w jednym miejscu';
 
   @override

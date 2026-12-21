@@ -1,5 +1,8 @@
 {
     "@@locale": "en",
+
+    "formRequiredErr": "This field is required",
+
     "authTitle": "See All Your Money in One Place",
     "authSubtile": "Control your balance, cards, transactions, payments and more from a single screen.",
     "authSubmit": "Get Started",

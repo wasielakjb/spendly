@@ -98,6 +98,12 @@ abstract class AppLocalizations {
     Locale('pl'),
   ];
 
+  /// No description provided for @formRequiredErr.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get formRequiredErr;
+
   /// No description provided for @authTitle.
   ///
   /// In en, this message translates to:

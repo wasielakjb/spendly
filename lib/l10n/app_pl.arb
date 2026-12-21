@@ -1,5 +1,8 @@
 {
     "@@locale": "pl",
+
+    "formRequiredErr": "To pole jest wymagane",
+
     "authTitle": "Zobacz wszystkie swoje finanse w jednym miejscu",
     "authSubtile": "Zarządzaj saldem, kartami, transakcjami, płatnościami i nie tylko z jednego ekranu.",
     "authSubmit": "Rozpocznij",

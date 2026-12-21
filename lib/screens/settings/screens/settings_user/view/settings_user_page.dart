@@ -10,6 +10,7 @@ import 'package:spendly/screens/settings/screens/settings_user/cubit/user_form_c
 import 'package:spendly/screens/settings/screens/settings_user/form_builders/user_form_keys.dart';
 import 'package:spendly/templates/form/layout/form_sliver_gap.dart';
 import 'package:spendly/templates/form/widgets/form_text_field.dart';
+import 'package:spendly/templates/form/widgets/form_validation_messages.dart';
 import 'package:spendly/templates/form/widgets/phone_number_field/form_phone_number_field.dart';
 import 'package:spendly/templates/layout/widget/expanded_row.dart';
 import 'package:spendly/variables.dart';
@@ -43,55 +44,57 @@ class SettingsUserPage extends StatelessWidget implements AutoRouteWrapper {
       body: BlocBuilder<UserFormCubit, UserFormState>(
         builder: (context, state) => Skeletonizer(
           enabled: state.pending,
-          child: ReactiveForm(
-            formGroup: cubit.formGroup,
-            child: CustomScrollView(
-              slivers: [
-                SliverAppBar(
-                  title: const Text('Edit profile'),
-                  titleTextStyle: context.headlineSmall,
-                  pinned: true,
-                ),
-                const FormSliverGap(),
-                const SliverToBoxAdapter(
-                  child: CircleAvatar(radius: 64),
-                ),
-                const FormSliverGap(32),
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: pHorizontal,
-                    child: ExpandedRow(
-                      spacing: 24,
-                      children: [
-                        FormTextField<String>(
-                          formControlName: _K.firstName,
-                          label: 'First name',
-                          placeholder: 'placeholder',
-                          wrapToSliver: false,
-                        ),
-                        FormTextField<String>(
-                          formControlName: _K.lastName,
-                          label: 'Last name',
-                          placeholder: 'placeholder',
-                          wrapToSliver: false,
-                        ),
-                      ],
+          child: FormValidationMessages(
+            child: ReactiveForm(
+              formGroup: cubit.formGroup,
+              child: CustomScrollView(
+                slivers: [
+                  SliverAppBar(
+                    title: const Text('Edit profile'),
+                    titleTextStyle: context.headlineSmall,
+                    pinned: true,
+                  ),
+                  const FormSliverGap(),
+                  const SliverToBoxAdapter(
+                    child: CircleAvatar(radius: 64),
+                  ),
+                  const FormSliverGap(32),
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: pHorizontal,
+                      child: ExpandedRow(
+                        spacing: 24,
+                        children: [
+                          FormTextField<String>(
+                            formControlName: _K.firstName,
+                            label: 'First name',
+                            placeholder: 'placeholder',
+                            wrapToSliver: false,
+                          ),
+                          FormTextField<String>(
+                            formControlName: _K.lastName,
+                            label: 'Last name',
+                            placeholder: 'placeholder',
+                            wrapToSliver: false,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                const FormSliverGap(24),
-                FormTextField<String>(
-                  formControlName: _K.email,
-                  label: 'Email',
-                  placeholder: 'placeholder',
-                ),
-                const FormSliverGap(24),
-                FormPhoneNumberField(
-                  formControlName: _K.phone,
-                  label: 'Phone number',
-                  placeholder: 'placeholder',
-                ),
-              ],
+                  const FormSliverGap(24),
+                  FormTextField<String>(
+                    formControlName: _K.email,
+                    label: 'Email',
+                    placeholder: 'placeholder',
+                  ),
+                  const FormSliverGap(24),
+                  FormPhoneNumberField(
+                    formControlName: _K.phone,
+                    label: 'Phone number',
+                    placeholder: 'placeholder',
+                  ),
+                ],
+              ),
             ),
           ),
         ),
