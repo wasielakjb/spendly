@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:spendly/app/localization/app_localizations.dart';
 
 extension LocaleLocalization on Locale {

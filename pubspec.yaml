@@ -38,6 +38,8 @@ dependencies:
   sealed_countries: ^3.5.0
   scrollable_positioned_list: ^0.3.8
   flutter_libphonenumber: ^2.8.4
+  permission_handler: ^13.1.1
+  image_picker: ^1.2.4
 
 dev_dependencies:
   auto_route_generator: ^10.6.0

@@ -1,6 +1,6 @@
 import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
 import 'package:reactive_forms/reactive_forms.dart';
-import 'package:spendly/core/json.dart';
+import 'package:spendly/core/domain/model/json.dart';
 import 'package:spendly/extensions/string_extensions.dart';
 
 class PhoneNumberValidator extends Validator<String> {

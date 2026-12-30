@@ -6,24 +6,30 @@ import 'package:sealed_currencies/sealed_currencies.dart';
 class UserResource with Equatable {
   const UserResource({
     required this.id,
-    required this.username,
+    required this.firstName,
+    required this.lastName,
     required this.email,
-    required this.phone,
+    required this.phoneNumer,
+    required this.photo,
     required this.currency,
   });
 
   final String id;
-  final String username;
+  final String firstName;
+  final String lastName;
   final String email;
-  final String? phone;
+  final String? phoneNumer;
+  final String? photo;
   final FiatCurrency currency;
 
   @override
   List<Object?> get props => [
     id,
-    username,
+    firstName,
+    lastName,
     email,
-    phone,
+    phoneNumer,
+    photo,
     currency,
   ];
 }

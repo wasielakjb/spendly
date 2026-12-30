@@ -4,10 +4,12 @@ import 'package:spendly/features/user/domain/model/user_resource.dart';
 
 extension NetworkUserToEntityMapper on NetworkUser {
   UserResource asEntity() => UserResource(
-    id: id,
-    username: username,
-    email: email,
-    phone: phone,
+    id: id, 
+    firstName: firstName, 
+    lastName: lastName, 
+    email: email, 
+    phoneNumer: phoneNumer,
+    photo: photo, 
     currency: FiatCurrency.maybeFromCode(currency) ?? const FiatCurrency.usd(),
   );
 }

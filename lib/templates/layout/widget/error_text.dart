@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:spendly/extensions/color_scheme_getters_extension.dart';
 
 class ErrorText extends StatelessWidget {

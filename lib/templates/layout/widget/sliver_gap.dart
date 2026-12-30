@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 class SliverGap extends StatelessWidget {
-  const SliverGap([this.gap = 20, Key? key]) : super(key: key);
+  const SliverGap([this.gap = 16, Key? key]) : super(key: key);
 
   final double gap;
 

@@ -2,6 +2,8 @@ include: package:very_good_analysis/analysis_options.yaml
 analyzer:
   errors:
     deprecated_member_use: ignore
+    matching_super_parameters: ignore
+    one_member_abstracts: ignore
   exclude:
     - build/**
     - '**.g.dart'

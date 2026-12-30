@@ -7,7 +7,10 @@ typedef _K = RegisterFormKeys;
 abstract class RegisterFormGroupFactory {
   static FormGroup create() => FormGroup(
     {
-      _K.username: FormControl<String>(
+      _K.firstName: FormControl<String>(
+        validators: [Validators.required],
+      ),
+      _K.lastName: FormControl<String>(
         validators: [Validators.required],
       ),
       _K.email: FormControl<String>(

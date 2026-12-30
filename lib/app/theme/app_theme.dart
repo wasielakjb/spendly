@@ -1,56 +1,27 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:spendly/app/theme/app_colors.dart';
 import 'package:spendly/app/theme/app_text_theme.dart';
-import 'package:spendly/app/theme/custom_colors.dart';
 
 abstract final class AppTheme {
   static final light = ThemeData(
     useMaterial3: true,
     typography: Typography.material2021(),
-    colorScheme: lightColorScheme,
     textTheme: lightTextTheme,
-    filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(
-        padding: const EdgeInsets.all(18),
-        textStyle: lightTextTheme.bodyLarge?.copyWith(
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.all(18),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadiusGeometry.circular(10),
-        ),
-        side: BorderSide(color: lightColorScheme.outlineVariant),
-        textStyle: lightTextTheme.bodyLarge?.copyWith(
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    ),
+    colorScheme: lightColorScheme,
     bottomSheetTheme: BottomSheetThemeData(
       showDragHandle: true,
       dragHandleColor: lightColorScheme.outline,
     ),
-    textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(
-        padding: const EdgeInsets.all(18),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadiusGeometry.circular(10),
-        ),
-        textStyle: lightTextTheme.bodyLarge?.copyWith(
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    ),
     inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: lightColorScheme.surfaceContainer,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: lightColorScheme.surfaceContainer),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: lightColorScheme.outlineVariant),
+        borderSide: BorderSide(color: lightColorScheme.surfaceContainer),
       ),
       hintStyle: lightTextTheme.bodyLarge?.copyWith(
         color: lightColorScheme.outline,
@@ -59,37 +30,50 @@ abstract final class AppTheme {
       prefixIconColor: lightColorScheme.outlineVariant,
       suffixIconColor: lightColorScheme.outlineVariant,
     ),
-    listTileTheme: ListTileThemeData(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-      titleTextStyle: lightTextTheme.titleMedium,
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        padding: const EdgeInsets.all(16),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadiusGeometry.circular(12),
+        ),
+      ),
     ),
-    extensions: [CustomColors.light],
   );
 
   static final dark = ThemeData(
     useMaterial3: true,
     typography: Typography.material2021(),
-    colorScheme: darkColorScheme,
     textTheme: darkTextTheme,
+    colorScheme: darkColorScheme,
+    bottomSheetTheme: BottomSheetThemeData(
+      showDragHandle: true,
+      dragHandleColor: darkColorScheme.outline,
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: darkColorScheme.surfaceContainer,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: darkColorScheme.surfaceContainer),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: darkColorScheme.surfaceContainer),
+      ),
+      hintStyle: darkTextTheme.bodyLarge?.copyWith(
+        color: darkColorScheme.outline,
+        overflow: TextOverflow.ellipsis,
+      ),
+      prefixIconColor: darkColorScheme.outlineVariant,
+      suffixIconColor: darkColorScheme.outlineVariant,
+    ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        padding: const EdgeInsets.all(18),
-        textStyle: darkTextTheme.titleMedium,
-      ),
-    ),
-    textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(
-        padding: const EdgeInsets.all(18),
+        padding: const EdgeInsets.all(16),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadiusGeometry.circular(10),
+          borderRadius: BorderRadiusGeometry.circular(12),
         ),
-        textStyle: darkTextTheme.titleMedium,
       ),
     ),
-    listTileTheme: ListTileThemeData(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-      titleTextStyle: darkTextTheme.titleMedium,
-    ),
-    extensions: [CustomColors.dark],
   );
 }

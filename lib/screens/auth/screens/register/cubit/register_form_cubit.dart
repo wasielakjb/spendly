@@ -37,9 +37,11 @@ class RegisterFormCubit extends Cubit<RegisterFormState> {
       email: formGroup.controlVal<String>(_K.email)!,
       password: formGroup.controlVal<String>(_K.password)!,
       userRequest: UserRequest(
-        username: formGroup.controlVal<String>(_K.username)!,
+        firstName: formGroup.controlVal<String>(_K.firstName)!,
+        lastName: formGroup.controlVal<String>(_K.lastName)!,
         email: formGroup.controlVal<String>(_K.email)!,
-        phone: null,
+        phoneNumer: null,
+        photo: null,
         currency: getDeviceCurrency.code,
       ),
     );

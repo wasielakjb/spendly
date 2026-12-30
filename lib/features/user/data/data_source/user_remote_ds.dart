@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
-import 'package:spendly/core/json.dart';
+import 'package:spendly/core/domain/model/json.dart';
 import 'package:spendly/extensions/kotlin_extensions.dart';
 import 'package:spendly/features/user/data/network/network_user.dart';
 

@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:spendly/core/json.dart';
+import 'package:spendly/core/domain/model/json.dart';
 
 @singleton
 class LocaleCubit extends HydratedCubit<Locale> {

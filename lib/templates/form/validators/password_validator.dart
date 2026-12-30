@@ -1,5 +1,5 @@
 import 'package:reactive_forms/reactive_forms.dart';
-import 'package:spendly/core/json.dart';
+import 'package:spendly/core/domain/model/json.dart';
 
 class PasswordValidator extends Validator<String> {
   const PasswordValidator() : super();
